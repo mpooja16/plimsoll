@@ -1,25 +1,16 @@
 {
-  "fetchedAt": "2026-12-06",
+  "fetchedAt": "2026-12-13",
   "source": "OpenRouter public API (https://openrouter.ai/api/v1)",
   "refreshDays": 7,
   "note": "Weekly batch. The server only reads this file; it never calls OpenRouter on the request path.",
   "counts": {
-    "models": 464,
-    "providers": 126,
+    "models": 466,
+    "providers": 130,
     "catalogMatched": 31,
     "catalogTotal": 55,
-    "mixedPrecisionModels": 14
+    "mixedPrecisionModels": 13
   },
   "providers": [
-    {
-      "name": "Relace",
-      "slug": "relace",
-      "headquarters": "US",
-      "datacenters": [],
-      "statusPageUrl": "https://status.relace.ai/",
-      "privacyPolicyUrl": "https://relace.ai/legal/privacy-policy",
-      "termsUrl": "https://relace.ai/legal/terms-of-use"
-    },
     {
       "name": "Ionstream",
       "slug": "ionstream",
@@ -52,6 +43,15 @@
       "termsUrl": "https://reka.ai/legal/terms-of-use"
     },
     {
+      "name": "Relace",
+      "slug": "relace",
+      "headquarters": "US",
+      "datacenters": [],
+      "statusPageUrl": "https://status.relace.ai/",
+      "privacyPolicyUrl": "https://relace.ai/legal/privacy-policy",
+      "termsUrl": "https://relace.ai/legal/terms-of-use"
+    },
+    {
       "name": "Moonshot AI",
       "slug": "moonshotai",
       "headquarters": "SG",
@@ -70,6 +70,17 @@
       "statusPageUrl": "https://status.novita.ai/",
       "privacyPolicyUrl": "https://novita.ai/legal/privacy-policy",
       "termsUrl": "https://novita.ai/legal/terms-of-service"
+    },
+    {
+      "name": "Hyperbolic",
+      "slug": "hyperbolic",
+      "headquarters": "US",
+      "datacenters": [
+        "US"
+      ],
+      "statusPageUrl": "https://status.hyperbolic.ai",
+      "privacyPolicyUrl": "https://hyperbolic.ai/privacy",
+      "termsUrl": "https://hyperbolic.ai/terms"
     },
     {
       "name": "Recursive",
@@ -101,6 +112,27 @@
       "termsUrl": null
     },
     {
+      "name": "Particle AI",
+      "slug": "particle-ai",
+      "headquarters": "US",
+      "datacenters": [
+        "US",
+        "TH"
+      ],
+      "statusPageUrl": "https://status.particle.ai",
+      "privacyPolicyUrl": "https://particle.ai/privacy/",
+      "termsUrl": "https://particle.ai/terms/"
+    },
+    {
+      "name": "Nscale",
+      "slug": "nscale",
+      "headquarters": "GB",
+      "datacenters": null,
+      "statusPageUrl": null,
+      "privacyPolicyUrl": "https://www.nscale.com/policies/privacy-policy",
+      "termsUrl": "https://www.nscale.com/policies/terms-conditions"
+    },
+    {
       "name": "Darkbloom",
       "slug": "darkbloom",
       "headquarters": "US",
@@ -108,17 +140,6 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://www.darkbloom.dev/privacy.html",
       "termsUrl": "https://www.darkbloom.dev/terms.html"
-    },
-    {
-      "name": "Particle AI",
-      "slug": "particle-ai",
-      "headquarters": "US",
-      "datacenters": [
-        "US"
-      ],
-      "statusPageUrl": "https://status.particle.ai",
-      "privacyPolicyUrl": "https://particle.ai/privacy/",
-      "termsUrl": "https://particle.ai/terms/"
     },
     {
       "name": "Modal",
@@ -205,6 +226,26 @@
       "termsUrl": null
     },
     {
+      "name": "AnyScale",
+      "slug": "anyscale",
+      "headquarters": null,
+      "datacenters": null,
+      "statusPageUrl": null,
+      "privacyPolicyUrl": null,
+      "termsUrl": null
+    },
+    {
+      "name": "Alibaba",
+      "slug": "alibaba",
+      "headquarters": "SG",
+      "datacenters": [
+        "SG"
+      ],
+      "statusPageUrl": "https://status.alibabacloud.com/",
+      "privacyPolicyUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+      "termsUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
+    },
+    {
       "name": "KT",
       "slug": "kt",
       "headquarters": "KR",
@@ -265,6 +306,15 @@
       "termsUrl": "https://www.ai21.com/terms-of-service/"
     },
     {
+      "name": "Mancer 2",
+      "slug": "mancer",
+      "headquarters": null,
+      "datacenters": null,
+      "statusPageUrl": null,
+      "privacyPolicyUrl": "https://mancer.tech/privacy",
+      "termsUrl": "https://mancer.tech/terms"
+    },
+    {
       "name": "PrimaLabs",
       "slug": "primalabs",
       "headquarters": "US",
@@ -274,15 +324,13 @@
       "termsUrl": "https://www.primalabs.ai/terms"
     },
     {
-      "name": "Decart",
-      "slug": "decart",
+      "name": "Phala",
+      "slug": "phala",
       "headquarters": "US",
-      "datacenters": [
-        "US"
-      ],
-      "statusPageUrl": null,
-      "privacyPolicyUrl": "https://cogito.decart.ai/legal/privacy",
-      "termsUrl": "https://cogito.decart.ai/legal/terms"
+      "datacenters": null,
+      "statusPageUrl": "https://status.phala.network/",
+      "privacyPolicyUrl": "https://redpill.ai/privacy",
+      "termsUrl": "https://redpill.ai/terms"
     },
     {
       "name": "Recraft",
@@ -303,13 +351,15 @@
       "termsUrl": null
     },
     {
-      "name": "Mancer 2",
-      "slug": "mancer",
-      "headquarters": null,
-      "datacenters": null,
+      "name": "Decart",
+      "slug": "decart",
+      "headquarters": "US",
+      "datacenters": [
+        "US"
+      ],
       "statusPageUrl": null,
-      "privacyPolicyUrl": "https://mancer.tech/privacy",
-      "termsUrl": "https://mancer.tech/terms"
+      "privacyPolicyUrl": "https://cogito.decart.ai/legal/privacy",
+      "termsUrl": "https://cogito.decart.ai/legal/terms"
     },
     {
       "name": "Venice",
@@ -333,6 +383,29 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://river.ai/privacy-policy",
       "termsUrl": "https://console.river.ai/terms"
+    },
+    {
+      "name": "DekaLLM",
+      "slug": "dekallm",
+      "headquarters": "ID",
+      "datacenters": [
+        "ID"
+      ],
+      "statusPageUrl": null,
+      "privacyPolicyUrl": "https://www.cloudeka.id/id/privacy-policy/",
+      "termsUrl": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement"
+    },
+    {
+      "name": "Confidential AI",
+      "slug": "confidential-ai",
+      "headquarters": "US",
+      "datacenters": [
+        "US",
+        "SV"
+      ],
+      "statusPageUrl": "https://status.confidential.ai",
+      "privacyPolicyUrl": "https://confidential.ai/legal/privacy-policy",
+      "termsUrl": "https://confidential.ai/legal/terms-of-service"
     },
     {
       "name": "Inferact vLLM",
@@ -378,17 +451,6 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://www.minimax.io/platform/protocol/privacy-policy",
       "termsUrl": "https://www.minimax.io/platform/protocol/terms-of-service"
-    },
-    {
-      "name": "DekaLLM",
-      "slug": "dekallm",
-      "headquarters": "ID",
-      "datacenters": [
-        "ID"
-      ],
-      "statusPageUrl": null,
-      "privacyPolicyUrl": "https://www.cloudeka.id/id/privacy-policy/",
-      "termsUrl": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement"
     },
     {
       "name": "GMICloud",
@@ -451,18 +513,6 @@
       "termsUrl": "https://www.inceptron.io/termsofservice"
     },
     {
-      "name": "Alibaba",
-      "slug": "alibaba",
-      "headquarters": "SG",
-      "datacenters": [
-        "SG",
-        "CN"
-      ],
-      "statusPageUrl": "https://status.alibabacloud.com/",
-      "privacyPolicyUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
-      "termsUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
-    },
-    {
       "name": "DeepSeek",
       "slug": "deepseek",
       "headquarters": "CN",
@@ -494,18 +544,6 @@
       "termsUrl": "https://www.nextbit256.com/docs/terms-of-service"
     },
     {
-      "name": "Xiaomi",
-      "slug": "xiaomi",
-      "headquarters": "CN",
-      "datacenters": [
-        "SG",
-        "NL"
-      ],
-      "statusPageUrl": null,
-      "privacyPolicyUrl": "https://platform.xiaomimimo.com/#/docs/terms/privacy-policy",
-      "termsUrl": "https://platform.xiaomimimo.com/#/docs/terms/user-agreement"
-    },
-    {
       "name": "Parallel",
       "slug": "parallel",
       "headquarters": "US",
@@ -526,15 +564,16 @@
       "termsUrl": "https://www.langchain.com/terms-of-service"
     },
     {
-      "name": "Tencent",
-      "slug": "tencent",
-      "headquarters": "SG",
+      "name": "Xiaomi",
+      "slug": "xiaomi",
+      "headquarters": "CN",
       "datacenters": [
-        "SG"
+        "SG",
+        "NL"
       ],
-      "statusPageUrl": "https://status.tencentcloud.com",
-      "privacyPolicyUrl": "https://www.tencentcloud.com/en/document/product/1300/78952",
-      "termsUrl": "https://www.tencentcloud.com/en/document/product/301/78869"
+      "statusPageUrl": null,
+      "privacyPolicyUrl": "https://platform.xiaomimimo.com/#/docs/terms/privacy-policy",
+      "termsUrl": "https://platform.xiaomimimo.com/#/docs/terms/user-agreement"
     },
     {
       "name": "Speechify",
@@ -544,6 +583,17 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://speechify.com/privacy/",
       "termsUrl": "https://speechify.com/terms/"
+    },
+    {
+      "name": "Tencent",
+      "slug": "tencent",
+      "headquarters": "SG",
+      "datacenters": [
+        "SG"
+      ],
+      "statusPageUrl": "https://status.tencentcloud.com",
+      "privacyPolicyUrl": "https://www.tencentcloud.com/en/document/product/1300/78952",
+      "termsUrl": "https://www.tencentcloud.com/en/document/product/301/78869"
     },
     {
       "name": "Infermatic",
@@ -615,6 +665,15 @@
       "termsUrl": "https://www.clarifai.com/company/terms"
     },
     {
+      "name": "StreamLake",
+      "slug": "streamlake",
+      "headquarters": "CN",
+      "datacenters": [],
+      "statusPageUrl": "https://status.streamlake.ai/",
+      "privacyPolicyUrl": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
+      "termsUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
+    },
+    {
       "name": "Z.AI",
       "slug": "z-ai",
       "headquarters": "SG",
@@ -633,15 +692,6 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": null,
       "termsUrl": null
-    },
-    {
-      "name": "StreamLake",
-      "slug": "streamlake",
-      "headquarters": "CN",
-      "datacenters": [],
-      "statusPageUrl": "https://status.streamlake.ai/",
-      "privacyPolicyUrl": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
-      "termsUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
     },
     {
       "name": "TypeSafe",
@@ -671,15 +721,6 @@
       "termsUrl": "https://www.aionlabs.ai/terms/"
     },
     {
-      "name": "Google",
-      "slug": "google-vertex",
-      "headquarters": "US",
-      "datacenters": null,
-      "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
-      "privacyPolicyUrl": "https://cloud.google.com/terms/cloud-privacy-notice",
-      "termsUrl": "https://cloud.google.com/terms/"
-    },
-    {
       "name": "Unbiased",
       "slug": "unbiased",
       "headquarters": null,
@@ -700,6 +741,15 @@
       "termsUrl": "https://console.tenstorrent.com/terms"
     },
     {
+      "name": "Google",
+      "slug": "google-vertex",
+      "headquarters": "US",
+      "datacenters": null,
+      "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
+      "privacyPolicyUrl": "https://cloud.google.com/terms/cloud-privacy-notice",
+      "termsUrl": "https://cloud.google.com/terms/"
+    },
+    {
       "name": "AkashML",
       "slug": "akashml",
       "headquarters": "US",
@@ -707,6 +757,15 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://akashml.com/privacy",
       "termsUrl": "https://akashml.com/terms"
+    },
+    {
+      "name": "xAI",
+      "slug": "xai",
+      "headquarters": "US",
+      "datacenters": null,
+      "statusPageUrl": "https://status.x.ai/",
+      "privacyPolicyUrl": "https://x.ai/legal/privacy-policy",
+      "termsUrl": "https://x.ai/legal/terms-of-service-enterprise"
     },
     {
       "name": "Upstage",
@@ -772,13 +831,13 @@
       "termsUrl": "https://www.openinference.ai/terms"
     },
     {
-      "name": "xAI",
-      "slug": "xai",
+      "name": "Amazon Bedrock",
+      "slug": "amazon-bedrock",
       "headquarters": "US",
       "datacenters": null,
-      "statusPageUrl": "https://status.x.ai/",
-      "privacyPolicyUrl": "https://x.ai/legal/privacy-policy",
-      "termsUrl": "https://x.ai/legal/terms-of-service-enterprise"
+      "statusPageUrl": "https://health.aws.amazon.com/health/status",
+      "privacyPolicyUrl": "https://aws.amazon.com/privacy",
+      "termsUrl": "https://aws.amazon.com/service-terms/"
     },
     {
       "name": "Mistral",
@@ -788,15 +847,6 @@
       "statusPageUrl": "https://status.mistral.ai/",
       "privacyPolicyUrl": "https://mistral.ai/terms/#privacy-policy",
       "termsUrl": "https://mistral.ai/terms/#terms-of-use"
-    },
-    {
-      "name": "Amazon Bedrock",
-      "slug": "amazon-bedrock",
-      "headquarters": "US",
-      "datacenters": null,
-      "statusPageUrl": "https://health.aws.amazon.com/health/status",
-      "privacyPolicyUrl": "https://aws.amazon.com/privacy",
-      "termsUrl": "https://aws.amazon.com/service-terms/"
     },
     {
       "name": "HeyGen",
@@ -835,15 +885,6 @@
       "termsUrl": "https://www.baseten.co/terms-and-conditions"
     },
     {
-      "name": "Seed",
-      "slug": "seed",
-      "headquarters": "SG",
-      "datacenters": [],
-      "statusPageUrl": null,
-      "privacyPolicyUrl": "https://docs.byteplus.com/en/docs/legal/docs-privacy-policy",
-      "termsUrl": "https://docs.byteplus.com/en/docs/legal/docs-terms-of-service"
-    },
-    {
       "name": "Liquid",
       "slug": "liquid",
       "headquarters": "US",
@@ -851,6 +892,15 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://www.liquid.ai/privacy-policy",
       "termsUrl": "https://www.liquid.ai/terms-conditions"
+    },
+    {
+      "name": "Seed",
+      "slug": "seed",
+      "headquarters": "SG",
+      "datacenters": [],
+      "statusPageUrl": null,
+      "privacyPolicyUrl": "https://docs.byteplus.com/en/docs/legal/docs-privacy-policy",
+      "termsUrl": "https://docs.byteplus.com/en/docs/legal/docs-terms-of-service"
     },
     {
       "name": "Celeris",
@@ -871,15 +921,6 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": null,
       "termsUrl": null
-    },
-    {
-      "name": "Phala",
-      "slug": "phala",
-      "headquarters": "US",
-      "datacenters": null,
-      "statusPageUrl": "https://status.phala.network/",
-      "privacyPolicyUrl": "https://redpill.ai/privacy",
-      "termsUrl": "https://redpill.ai/terms"
     },
     {
       "name": "AtlasCloud",
@@ -1134,15 +1175,6 @@
       "termsUrl": "https://www.together.ai/terms-of-service"
     },
     {
-      "name": "DeepInfra",
-      "slug": "deepinfra",
-      "headquarters": "US",
-      "datacenters": null,
-      "statusPageUrl": "https://status.deepinfra.com/",
-      "privacyPolicyUrl": "https://deepinfra.com/privacy",
-      "termsUrl": "https://deepinfra.com/terms"
-    },
-    {
       "name": "PrimeIntellect",
       "slug": "primeintellect",
       "headquarters": "US",
@@ -1150,6 +1182,15 @@
       "statusPageUrl": null,
       "privacyPolicyUrl": "https://www.primeintellect.ai/privacy-policy",
       "termsUrl": "https://www.primeintellect.ai/terms-of-service"
+    },
+    {
+      "name": "DeepInfra",
+      "slug": "deepinfra",
+      "headquarters": "US",
+      "datacenters": null,
+      "statusPageUrl": "https://status.deepinfra.com/",
+      "privacyPolicyUrl": "https://deepinfra.com/privacy",
+      "termsUrl": "https://deepinfra.com/terms"
     },
     {
       "name": "Parasail",
@@ -1264,8 +1305,23 @@
           "provider": "Baidu",
           "quantization": "fp8",
           "contextLength": 1048576,
-          "in": 0.25012,
-          "out": 0.50024,
+          "in": 0.20787,
+          "out": 0.41574,
+          "uptime30m": 100,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
+          "provider": "StreamLake",
+          "quantization": "fp8",
+          "contextLength": 1024000,
+          "in": 0.2088,
+          "out": 0.4176,
           "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
@@ -1296,14 +1352,14 @@
           "contextLength": 1048576,
           "in": 0.9,
           "out": 1.7,
-          "uptime30m": 61.53846153846154,
-          "uptime1d": 98.59353023909986,
+          "uptime30m": 100,
+          "uptime1d": 99.03030303030303,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 0,
-          "status": -5
+          "uptime5m": 100,
+          "status": 0
         },
         {
           "provider": "DeepInfra",
@@ -1311,14 +1367,14 @@
           "contextLength": 1048576,
           "in": 1.04,
           "out": 2.08,
-          "uptime30m": null,
+          "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
           "uptime5m": null,
-          "status": 0
+          "status": -2
         },
         {
           "provider": "DeepInfra",
@@ -1327,7 +1383,7 @@
           "in": 1.3,
           "out": 2.6,
           "uptime30m": 100,
-          "uptime1d": 99.71929824561403,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1356,23 +1412,8 @@
           "contextLength": 1000000,
           "in": 1.56,
           "out": 3.12,
-          "uptime30m": null,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": null,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "quantization": "unknown",
-          "contextLength": 1000000,
-          "in": 1.65,
-          "out": 3.301,
           "uptime30m": 100,
-          "uptime1d": 97.10982658959537,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1401,8 +1442,8 @@
           "contextLength": 1048576,
           "in": 1.95,
           "out": 3.9,
-          "uptime30m": 96.66666666666667,
-          "uptime1d": 99.56284153005464,
+          "uptime30m": 100,
+          "uptime1d": 99.77443609022556,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1414,9 +1455,9 @@
       "quantization": {
         "byPrecision": {
           "fp8": {
-            "providers": 7,
-            "medianIn": 1.3,
-            "medianOut": 2.6
+            "providers": 8,
+            "medianIn": 1.17,
+            "medianOut": 2.34
           },
           "fp4": {
             "providers": 1,
@@ -1424,34 +1465,19 @@
             "medianOut": 1.5069
           },
           "unknown": {
-            "providers": 2,
-            "medianIn": 1.7799999999999998,
-            "medianOut": 3.5655
+            "providers": 1,
+            "medianIn": 1.91,
+            "medianOut": 3.83
           }
         },
         "distinctPrecisions": 2,
         "mixed": true,
-        "unknownProviders": 2
+        "unknownProviders": 1
       }
     },
     "kimi-k2.6": {
       "orId": "moonshotai/kimi-k2.6",
       "providers": [
-        {
-          "provider": "Chutes",
-          "quantization": "int4",
-          "contextLength": 262144,
-          "in": 0.39,
-          "out": 1.8,
-          "uptime30m": 100,
-          "uptime1d": 99.53488372093024,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
         {
           "provider": "DigitalOcean",
           "quantization": "unknown",
@@ -1489,7 +1515,7 @@
           "in": 0.65,
           "out": 3.41,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.36886395511921,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1504,22 +1530,7 @@
           "in": 0.7,
           "out": 3.5,
           "uptime30m": 100,
-          "uptime1d": 99.27849927849928,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "Inceptron",
-          "quantization": "int4",
-          "contextLength": 262144,
-          "in": 0.741,
-          "out": 3.6,
-          "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.58333333333333,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1534,7 +1545,7 @@
           "in": 0.75,
           "out": 3.5,
           "uptime30m": 100,
-          "uptime1d": 99.20634920634922,
+          "uptime1d": 98.8256549232159,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1543,9 +1554,9 @@
           "status": 0
         },
         {
-          "provider": "Venice",
+          "provider": "Parasail",
           "quantization": "int4",
-          "contextLength": 256000,
+          "contextLength": 262144,
           "in": 0.75,
           "out": 3.5,
           "uptime30m": null,
@@ -1555,21 +1566,6 @@
           "latency30m": null,
           "latencyPct30m": null,
           "uptime5m": null,
-          "status": 0
-        },
-        {
-          "provider": "Parasail",
-          "quantization": "int4",
-          "contextLength": 262144,
-          "in": 0.75,
-          "out": 3.5,
-          "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
           "status": 0
         },
         {
@@ -1594,6 +1590,21 @@
           "in": 0.95,
           "out": 4,
           "uptime30m": 100,
+          "uptime1d": 99.86004198740378,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
+          "provider": "Inceptron",
+          "quantization": "int4",
+          "contextLength": 262144,
+          "in": 0.9975,
+          "out": 4.2,
+          "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
@@ -1609,26 +1620,26 @@
           "in": 1.125,
           "out": 5.25,
           "uptime30m": 100,
-          "uptime1d": 97.25158562367865,
+          "uptime1d": 99.66101694915255,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
       "quantization": {
         "byPrecision": {
-          "fp4": {
-            "providers": 8,
-            "medianIn": 0.7455,
-            "medianOut": 3.5
-          },
           "unknown": {
             "providers": 2,
             "medianIn": 0.76,
             "medianOut": 3.2
+          },
+          "fp4": {
+            "providers": 6,
+            "medianIn": 0.75,
+            "medianOut": 3.5
           },
           "full": {
             "providers": 1,
@@ -1671,22 +1682,7 @@
           "in": 0.007,
           "out": 5.8,
           "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "Baidu",
-          "quantization": "fp8",
-          "contextLength": 1048576,
-          "in": 0.189,
-          "out": 0.594,
-          "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 98.88888888888889,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1701,22 +1697,7 @@
           "in": 0.19,
           "out": 8,
           "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "StreamLake",
-          "quantization": "fp8",
-          "contextLength": 1024000,
-          "in": 0.28,
-          "out": 0.88,
-          "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 97.69736842105263,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1730,8 +1711,38 @@
           "contextLength": 1048576,
           "in": 0.45,
           "out": 1.44,
+          "uptime30m": 85.71428571428571,
+          "uptime1d": 95.42168674698796,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 80,
+          "status": -2
+        },
+        {
+          "provider": "StreamLake",
+          "quantization": "fp8",
+          "contextLength": 1024000,
+          "in": 0.5138,
+          "out": 1.6148,
           "uptime30m": 100,
-          "uptime1d": 99.65397923875432,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
+          "provider": "Baidu",
+          "quantization": "fp8",
+          "contextLength": 1048576,
+          "in": 0.5208,
+          "out": 1.6368,
+          "uptime30m": 100,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1745,8 +1756,8 @@
           "contextLength": 1048576,
           "in": 0.5625,
           "out": 1.8,
-          "uptime30m": 96.42857142857143,
-          "uptime1d": 98.25811559778306,
+          "uptime30m": 100,
+          "uptime1d": 99.61568024596464,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1761,7 +1772,7 @@
           "in": 0.62,
           "out": 2.42,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.79166666666667,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1790,14 +1801,14 @@
           "contextLength": 1048576,
           "in": 0.7,
           "out": 2.2,
-          "uptime30m": 100,
-          "uptime1d": 99.25373134328358,
+          "uptime30m": 95.45454545454545,
+          "uptime1d": 99.70930232558139,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": null,
-          "status": -2
+          "uptime5m": 100,
+          "status": 0
         },
         {
           "provider": "Featherless",
@@ -1820,23 +1831,8 @@
           "contextLength": 1048576,
           "in": 0.84375,
           "out": 2.7,
-          "uptime30m": 66.66666666666666,
-          "uptime1d": 95.15738498789347,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": null,
-          "status": -2
-        },
-        {
-          "provider": "Alibaba",
-          "quantization": "fp8",
-          "contextLength": 1000000,
-          "in": 0.966,
-          "out": 3.036,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 96.44012944983818,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1845,12 +1841,12 @@
           "status": 0
         },
         {
-          "provider": "Chutes",
-          "quantization": "int4",
-          "contextLength": 1048576,
-          "in": 1.05,
-          "out": 3.35,
-          "uptime30m": null,
+          "provider": "Alibaba",
+          "quantization": "fp8",
+          "contextLength": 1000000,
+          "in": 0.966,
+          "out": 3.036,
+          "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
@@ -1881,7 +1877,7 @@
           "in": 1.4,
           "out": 4.4,
           "uptime30m": 100,
-          "uptime1d": 99.26829268292683,
+          "uptime1d": 99.93055555555556,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -1935,21 +1931,6 @@
           "status": 0
         },
         {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "contextLength": 1000000,
-          "in": 1.4,
-          "out": 4.4,
-          "uptime30m": 100,
-          "uptime1d": 99.89539748953975,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
           "provider": "Parasail",
           "quantization": "fp4",
           "contextLength": 262144,
@@ -1986,7 +1967,7 @@
           "in": 1.4,
           "out": 4.4,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.927060539752,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2030,7 +2011,7 @@
           "contextLength": 1000000,
           "in": 2.31,
           "out": 7.26,
-          "uptime30m": 100,
+          "uptime30m": null,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
@@ -2043,12 +2024,12 @@
       "quantization": {
         "byPrecision": {
           "fp4": {
-            "providers": 10,
-            "medianIn": 0.59125,
-            "medianOut": 3.0250000000000004
+            "providers": 9,
+            "medianIn": 0.5625,
+            "medianOut": 2.7
           },
           "fp8": {
-            "providers": 12,
+            "providers": 11,
             "medianIn": 1.4,
             "medianOut": 4.4
           },
@@ -2067,6 +2048,21 @@
       "orId": "mistralai/mistral-large-2512",
       "providers": [
         {
+          "provider": "Amazon Bedrock",
+          "quantization": "unknown",
+          "contextLength": 262144,
+          "in": 0.5,
+          "out": 1.5,
+          "uptime30m": 100,
+          "uptime1d": 98.93390191897655,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
           "provider": "Mistral",
           "quantization": "unknown",
           "contextLength": 262144,
@@ -2080,19 +2076,34 @@
           "latencyPct30m": null,
           "uptime5m": 100,
           "status": 0
+        },
+        {
+          "provider": "Mistral",
+          "quantization": "unknown",
+          "contextLength": 262144,
+          "in": 0.55,
+          "out": 1.65,
+          "uptime30m": 100,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
         }
       ],
       "quantization": {
         "byPrecision": {
           "unknown": {
-            "providers": 1,
+            "providers": 3,
             "medianIn": 0.5,
             "medianOut": 1.5
           }
         },
         "distinctPrecisions": 0,
         "mixed": false,
-        "unknownProviders": 1
+        "unknownProviders": 3
       }
     },
     "qwen3-coder-480b": {
@@ -2104,28 +2115,13 @@
           "contextLength": 262144,
           "in": 0.3,
           "out": 1,
-          "uptime30m": 89.65517241379311,
-          "uptime1d": 94.9090909090909,
+          "uptime30m": 100,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 60,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "contextLength": 256000,
-          "in": 0.35,
-          "out": 1.5,
-          "uptime30m": 92.3076923076923,
-          "uptime1d": 95.99109131403118,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
@@ -2135,15 +2131,10 @@
             "providers": 1,
             "medianIn": 0.3,
             "medianOut": 1
-          },
-          "fp8": {
-            "providers": 1,
-            "medianIn": 0.35,
-            "medianOut": 1.5
           }
         },
-        "distinctPrecisions": 2,
-        "mixed": true,
+        "distinctPrecisions": 1,
+        "mixed": false,
         "unknownProviders": 0
       }
     },
@@ -2156,7 +2147,7 @@
           "contextLength": 524288,
           "in": 0.224,
           "out": 0.88,
-          "uptime30m": null,
+          "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
@@ -2172,7 +2163,7 @@
           "in": 0.23,
           "out": 0.96,
           "uptime30m": 100,
-          "uptime1d": 99.65205288796103,
+          "uptime1d": 99.65277777777779,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2187,22 +2178,7 @@
           "in": 0.28,
           "out": 1.1,
           "uptime30m": 100,
-          "uptime1d": 99.56678700361012,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "contextLength": 524288,
-          "in": 0.3,
-          "out": 1.2,
-          "uptime30m": 100,
-          "uptime1d": 98.31288343558282,
+          "uptime1d": 99.77578475336323,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2217,7 +2193,7 @@
           "in": 0.3,
           "out": 1.2,
           "uptime30m": 100,
-          "uptime1d": 99.83498349834984,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2246,22 +2222,22 @@
           "contextLength": 1048576,
           "in": 0.45,
           "out": 1.8,
-          "uptime30m": 100,
-          "uptime1d": 99.36708860759494,
+          "uptime30m": null,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
       "quantization": {
         "byPrecision": {
           "fp8": {
-            "providers": 5,
-            "medianIn": 0.3,
-            "medianOut": 1.2
+            "providers": 4,
+            "medianIn": 0.29000000000000004,
+            "medianOut": 1.15
           },
           "fp4": {
             "providers": 1,
@@ -2319,7 +2295,7 @@
           "in": 0.07,
           "out": 0.14,
           "uptime30m": 100,
-          "uptime1d": 99.92816091954023,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2332,9 +2308,9 @@
           "quantization": "fp4",
           "contextLength": 1048576,
           "in": 0.07,
-          "out": 0.5,
+          "out": 0.25,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.65277777777779,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2403,43 +2379,13 @@
           "status": 0
         },
         {
-          "provider": "Venice",
-          "quantization": "unknown",
-          "contextLength": 1000000,
-          "in": 0.138,
-          "out": 0.275,
-          "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "Featherless",
-          "quantization": "fp8",
-          "contextLength": 262144,
-          "in": 0.14,
-          "out": 0.28,
-          "uptime30m": 100,
-          "uptime1d": 99.36305732484077,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
           "provider": "Parasail",
           "quantization": "fp8",
           "contextLength": 1048576,
           "in": 0.14,
           "out": 0.28,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.79166666666667,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2454,7 +2400,7 @@
           "in": 0.21,
           "out": 0.56,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.90566037735849,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2466,24 +2412,24 @@
       "quantization": {
         "byPrecision": {
           "fp8": {
-            "providers": 9,
-            "medianIn": 0.09,
-            "medianOut": 0.18
+            "providers": 8,
+            "medianIn": 0.08099999999999999,
+            "medianOut": 0.16199999999999998
           },
           "fp4": {
             "providers": 1,
             "medianIn": 0.07,
-            "medianOut": 0.5
+            "medianOut": 0.25
           },
           "unknown": {
-            "providers": 2,
-            "medianIn": 0.174,
-            "medianOut": 0.41750000000000004
+            "providers": 1,
+            "medianIn": 0.21,
+            "medianOut": 0.56
           }
         },
         "distinctPrecisions": 2,
         "mixed": true,
-        "unknownProviders": 2
+        "unknownProviders": 1
       }
     },
     "deepseek-v3": {
@@ -2526,7 +2472,7 @@
           "in": 0.32,
           "out": 0.89,
           "uptime30m": 100,
-          "uptime1d": 99.44444444444444,
+          "uptime1d": 99.51388888888889,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2563,7 +2509,7 @@
           "in": 0.06,
           "out": 0.32,
           "uptime30m": null,
-          "uptime1d": 87.5,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2593,7 +2539,7 @@
           "in": 0.1125,
           "out": 0.6,
           "uptime30m": null,
-          "uptime1d": 0,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2634,28 +2580,13 @@
           "status": 0
         },
         {
-          "provider": "Venice",
-          "quantization": "int4",
-          "contextLength": 128000,
-          "in": 0.03,
-          "out": 0.15,
-          "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
           "provider": "CoreWeave",
           "quantization": "fp4",
           "contextLength": 131072,
           "in": 0.03,
           "out": 0.17,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.72222222222223,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2670,7 +2601,7 @@
           "in": 0.03,
           "out": 0.187,
           "uptime30m": 100,
-          "uptime1d": 99.58333333333333,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2685,7 +2616,7 @@
           "in": 0.037,
           "out": 0.17,
           "uptime30m": 100,
-          "uptime1d": 99.93041057759221,
+          "uptime1d": 99.30362116991644,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2720,7 +2651,7 @@
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         },
         {
@@ -2775,7 +2706,7 @@
           "in": 0.1,
           "out": 0.75,
           "uptime30m": 100,
-          "uptime1d": 99.2816091954023,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2787,10 +2718,10 @@
           "provider": "PrimeIntellect",
           "quantization": "fp4",
           "contextLength": 131072,
-          "in": 0.105,
-          "out": 0.225,
+          "in": 0.103,
+          "out": 0.22,
           "uptime30m": 100,
-          "uptime1d": 99.86062717770035,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -2804,14 +2735,14 @@
           "contextLength": 131072,
           "in": 0.14,
           "out": 0.95,
-          "uptime30m": 0,
-          "uptime1d": 0.6134969325153374,
+          "uptime30m": 100,
+          "uptime1d": 97.08333333333333,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
           "uptime5m": null,
-          "status": -5
+          "status": 0
         },
         {
           "provider": "Nebius",
@@ -2849,14 +2780,14 @@
           "contextLength": 131072,
           "in": 0.15,
           "out": 0.6,
-          "uptime30m": 100,
-          "uptime1d": 95,
+          "uptime30m": 25,
+          "uptime1d": 90.38461538461539,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
+          "uptime5m": 25,
+          "status": -5
         },
         {
           "provider": "Together",
@@ -2864,13 +2795,13 @@
           "contextLength": 131072,
           "in": 0.15,
           "out": 0.6,
-          "uptime30m": 100,
-          "uptime1d": 99.92816091954023,
+          "uptime30m": null,
+          "uptime1d": null,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         },
         {
@@ -2885,7 +2816,7 @@
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         },
         {
@@ -2937,9 +2868,9 @@
       "quantization": {
         "byPrecision": {
           "fp4": {
-            "providers": 10,
+            "providers": 9,
             "medianIn": 0.1,
-            "medianOut": 0.3625
+            "medianOut": 0.5
           },
           "full": {
             "providers": 3,
@@ -2987,7 +2918,7 @@
           "in": 0.09,
           "out": 1.1,
           "uptime30m": 100,
-          "uptime1d": 99.71988795518207,
+          "uptime1d": 99.93050729673384,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3113,7 +3044,7 @@
           "in": 0.288,
           "out": 0.32,
           "uptime30m": null,
-          "uptime1d": null,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3128,7 +3059,7 @@
           "in": 0.36,
           "out": 0.4,
           "uptime30m": 100,
-          "uptime1d": 99.4413407821229,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3159,13 +3090,13 @@
           "contextLength": 131072,
           "in": 0.1,
           "out": 0.32,
-          "uptime30m": 100,
-          "uptime1d": 99.93041057759221,
+          "uptime30m": 96.42857142857143,
+          "uptime1d": 99.72164231036882,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": 80,
           "status": 0
         },
         {
@@ -3175,12 +3106,12 @@
           "in": 0.2,
           "out": 0.52,
           "uptime30m": 100,
-          "uptime1d": 98.4244670991659,
+          "uptime1d": 99.9298245614035,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": null,
+          "uptime5m": 100,
           "status": 0
         },
         {
@@ -3190,7 +3121,7 @@
           "in": 0.22,
           "out": 0.5,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.44444444444444,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3235,7 +3166,7 @@
           "in": 0.71,
           "out": 0.71,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.79166666666667,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3289,10 +3220,10 @@
           "provider": "Chutes",
           "quantization": "fp4",
           "contextLength": 131072,
-          "in": 0.072,
-          "out": 0.222,
+          "in": 0.096,
+          "out": 0.296,
           "uptime30m": 100,
-          "uptime1d": 97.90794979079497,
+          "uptime1d": 99.93055555555556,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3322,7 +3253,7 @@
           "in": 0.1,
           "out": 0.34,
           "uptime30m": 100,
-          "uptime1d": 99.58333333333333,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3337,7 +3268,22 @@
           "in": 0.1,
           "out": 0.34,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.79166666666667,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
+          "provider": "Inferact vLLM",
+          "quantization": "nvfp4",
+          "contextLength": 262144,
+          "in": 0.12,
+          "out": 0.34,
+          "uptime30m": 100,
+          "uptime1d": 99.92942836979535,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3352,22 +3298,7 @@
           "in": 0.12,
           "out": 0.34,
           "uptime30m": 100,
-          "uptime1d": 97.33333333333334,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp4",
-          "contextLength": 256000,
-          "in": 0.12,
-          "out": 0.36,
-          "uptime30m": 100,
-          "uptime1d": 99.30555555555556,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3391,13 +3322,43 @@
           "status": 0
         },
         {
+          "provider": "ModelRun",
+          "quantization": "fp4",
+          "contextLength": 262144,
+          "in": 0.125,
+          "out": 0.34,
+          "uptime30m": 100,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
           "provider": "DeepInfra",
           "quantization": "fp4",
           "contextLength": 262144,
           "in": 0.135,
           "out": 0.51,
           "uptime30m": 100,
-          "uptime1d": 99.375,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
+        },
+        {
+          "provider": "Amazon Bedrock",
+          "quantization": "unknown",
+          "contextLength": 262144,
+          "in": 0.14,
+          "out": 0.4,
+          "uptime30m": 100,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3412,7 +3373,7 @@
           "in": 0.14,
           "out": 0.4,
           "uptime30m": 100,
-          "uptime1d": 95.98874032371569,
+          "uptime1d": 99.93036211699165,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3427,7 +3388,7 @@
           "in": 0.14,
           "out": 0.4,
           "uptime30m": 100,
-          "uptime1d": 99.93055555555556,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3469,16 +3430,31 @@
           "provider": "PrimeIntellect",
           "quantization": "fp8",
           "contextLength": 262144,
-          "in": 0.2,
-          "out": 0.335,
+          "in": 0.195,
+          "out": 0.327,
           "uptime30m": 100,
-          "uptime1d": 99.72222222222223,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
           "uptime5m": 100,
-          "status": -2
+          "status": 0
+        },
+        {
+          "provider": "AkashML",
+          "quantization": "fp4",
+          "contextLength": 131072,
+          "in": 0.2,
+          "out": 0.335,
+          "uptime30m": 100,
+          "uptime1d": 100,
+          "throughput30m": null,
+          "throughputPct30m": null,
+          "latency30m": null,
+          "latencyPct30m": null,
+          "uptime5m": 100,
+          "status": 0
         },
         {
           "provider": "DeepInfra",
@@ -3487,7 +3463,7 @@
           "in": 0.2,
           "out": 0.4,
           "uptime30m": 100,
-          "uptime1d": 99.79166666666667,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3502,7 +3478,7 @@
           "in": 0.3,
           "out": 0.6,
           "uptime30m": 100,
-          "uptime1d": 99.85704074338814,
+          "uptime1d": 99.82238010657194,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3517,7 +3493,7 @@
           "in": 0.34,
           "out": 0.1,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.58275382475661,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3531,14 +3507,14 @@
           "contextLength": 131072,
           "in": 0.38,
           "out": 1.15,
-          "uptime30m": 83.33333333333334,
-          "uptime1d": 71.5166461159063,
+          "uptime30m": null,
+          "uptime1d": 82.43243243243244,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 20,
-          "status": -5
+          "uptime5m": null,
+          "status": 0
         },
         {
           "provider": "SiliconFlow",
@@ -3546,21 +3522,21 @@
           "contextLength": 262144,
           "in": 0.75,
           "out": 1,
-          "uptime30m": 0,
-          "uptime1d": 0,
+          "uptime30m": 100,
+          "uptime1d": 99.57805907172997,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 0,
-          "status": -5
+          "uptime5m": 100,
+          "status": 0
         }
       ],
       "quantization": {
         "byPrecision": {
           "fp4": {
-            "providers": 5,
-            "medianIn": 0.12,
+            "providers": 6,
+            "medianIn": 0.125,
             "medianOut": 0.34
           },
           "full": {
@@ -3569,19 +3545,19 @@
             "medianOut": 0.34
           },
           "unknown": {
-            "providers": 5,
+            "providers": 7,
             "medianIn": 0.14,
             "medianOut": 0.4
           },
           "fp8": {
             "providers": 7,
-            "medianIn": 0.2,
+            "medianIn": 0.195,
             "medianOut": 0.4
           }
         },
         "distinctPrecisions": 3,
         "mixed": true,
-        "unknownProviders": 5
+        "unknownProviders": 7
       }
     },
     "gpt-oss-20b": {
@@ -3594,7 +3570,7 @@
           "in": 0.017,
           "out": 0.085,
           "uptime30m": 100,
-          "uptime1d": 94.57956914523974,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3609,7 +3585,7 @@
           "in": 0.018,
           "out": 0.09,
           "uptime30m": 100,
-          "uptime1d": 98.26388888888889,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3624,7 +3600,7 @@
           "in": 0.024,
           "out": 0.112,
           "uptime30m": null,
-          "uptime1d": 82.42530755711776,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3639,7 +3615,7 @@
           "in": 0.03,
           "out": 0.13,
           "uptime30m": 100,
-          "uptime1d": 99.93055555555556,
+          "uptime1d": 99.79166666666667,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3683,8 +3659,8 @@
           "contextLength": 131072,
           "in": 0.04,
           "out": 0.18,
-          "uptime30m": null,
-          "uptime1d": 96.25,
+          "uptime30m": 100,
+          "uptime1d": 93.58974358974359,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3699,7 +3675,7 @@
           "in": 0.07,
           "out": 0.3,
           "uptime30m": 100,
-          "uptime1d": 91.64619164619164,
+          "uptime1d": 99.78463747307968,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3741,8 +3717,8 @@
           "provider": "PrimeIntellect",
           "quantization": "fp4",
           "contextLength": 131072,
-          "in": 0.191,
-          "out": 0.287,
+          "in": 0.2,
+          "out": 0.3,
           "uptime30m": 100,
           "uptime1d": 100,
           "throughput30m": null,
@@ -3868,7 +3844,7 @@
           "in": 0.08,
           "out": 0.28,
           "uptime30m": 100,
-          "uptime1d": 99.93045897079277,
+          "uptime1d": 99.86111111111111,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3898,7 +3874,7 @@
           "in": 0.14,
           "out": 0.4,
           "uptime30m": 100,
-          "uptime1d": 98.80647911338448,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3912,8 +3888,8 @@
           "contextLength": 131072,
           "in": 0.14,
           "out": 0.57,
-          "uptime30m": null,
-          "uptime1d": 99.52380952380952,
+          "uptime30m": 100,
+          "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -3944,13 +3920,13 @@
           "contextLength": 32768,
           "in": 0.66,
           "out": 1,
-          "uptime30m": 100,
+          "uptime30m": null,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
@@ -3976,13 +3952,13 @@
           "contextLength": 131072,
           "in": 0.064,
           "out": 0.128,
-          "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime30m": null,
+          "uptime1d": null,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         },
         {
@@ -3993,21 +3969,6 @@
           "out": 0.16,
           "uptime30m": 100,
           "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
-        },
-        {
-          "provider": "NextBit",
-          "quantization": "fp8",
-          "contextLength": 131072,
-          "in": 0.08,
-          "out": 0.35,
-          "uptime30m": 100,
-          "uptime1d": 98.73417721518987,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4036,8 +3997,8 @@
           "contextLength": 110000,
           "in": 0.1,
           "out": 0.3,
-          "uptime30m": 96.66666666666667,
-          "uptime1d": 99.64763918252291,
+          "uptime30m": 100,
+          "uptime1d": 99.09533750869868,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4064,9 +4025,9 @@
       "quantization": {
         "byPrecision": {
           "fp8": {
-            "providers": 6,
+            "providers": 5,
             "medianIn": 0.08,
-            "medianOut": 0.27
+            "medianOut": 0.24
           }
         },
         "distinctPrecisions": 1,
@@ -4083,8 +4044,8 @@
           "contextLength": 128000,
           "in": 0.15,
           "out": 0.6,
-          "uptime30m": 100,
-          "uptime1d": 97.5609756097561,
+          "uptime30m": 75,
+          "uptime1d": 95.78544061302682,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4115,28 +4076,13 @@
           "contextLength": 128000,
           "in": 0.06,
           "out": 0.16,
-          "uptime30m": 100,
+          "uptime30m": null,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
           "uptime5m": null,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "contextLength": 256000,
-          "in": 0.075,
-          "out": 0.2,
-          "uptime30m": 100,
-          "uptime1d": 100,
-          "throughput30m": null,
-          "throughputPct30m": null,
-          "latency30m": null,
-          "latencyPct30m": null,
-          "uptime5m": 100,
           "status": 0
         },
         {
@@ -4161,7 +4107,7 @@
           "in": 0.09,
           "out": 0.3,
           "uptime30m": 100,
-          "uptime1d": 99.33920704845815,
+          "uptime1d": 99.92846924177397,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4188,7 +4134,7 @@
       "quantization": {
         "byPrecision": {
           "fp8": {
-            "providers": 4,
+            "providers": 3,
             "medianIn": 0.075,
             "medianOut": 0.2
           },
@@ -4218,7 +4164,7 @@
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
@@ -4307,7 +4253,7 @@
           "in": 0.056,
           "out": 0.112,
           "uptime30m": null,
-          "uptime1d": 100,
+          "uptime1d": null,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4435,8 +4381,8 @@
           "contextLength": 131072,
           "in": 0.01748,
           "out": 0.0228,
-          "uptime30m": 96.66666666666667,
-          "uptime1d": 99.72105997210599,
+          "uptime30m": 100,
+          "uptime1d": 99.72222222222223,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4495,14 +4441,14 @@
           "contextLength": 131072,
           "in": 0.03,
           "out": 0.03,
-          "uptime30m": 100,
-          "uptime1d": 91.21522693997072,
+          "uptime30m": 66.66666666666666,
+          "uptime1d": 86.33540372670807,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
-          "status": 0
+          "uptime5m": 33.33333333333333,
+          "status": -5
         }
       ],
       "quantization": {
@@ -4578,7 +4524,7 @@
           "in": 0.22,
           "out": 0.22,
           "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime1d": 99.79166666666667,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4619,13 +4565,13 @@
           "contextLength": 131072,
           "in": 0.05,
           "out": 0.33,
-          "uptime30m": 100,
-          "uptime1d": 100,
+          "uptime30m": null,
+          "uptime1d": 99.8543335761107,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
@@ -4652,7 +4598,7 @@
           "in": 0.04,
           "out": 0.05,
           "uptime30m": 100,
-          "uptime1d": 97.08636836628513,
+          "uptime1d": 98.57142857142858,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
@@ -4681,13 +4627,13 @@
           "contextLength": 131072,
           "in": 0.05,
           "out": 0.1,
-          "uptime30m": 100,
+          "uptime30m": null,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         },
         {
@@ -4696,13 +4642,13 @@
           "contextLength": 131072,
           "in": 0.075,
           "out": 0.15,
-          "uptime30m": 100,
+          "uptime30m": null,
           "uptime1d": 100,
           "throughput30m": null,
           "throughputPct30m": null,
           "latency30m": null,
           "latencyPct30m": null,
-          "uptime5m": 100,
+          "uptime5m": null,
           "status": 0
         }
       ],
@@ -4733,9 +4679,9 @@
         "text"
       ],
       "pricing": {
-        "in": 0.007,
-        "out": 5.8,
-        "cacheRead": 0.006
+        "in": 0.62,
+        "out": 2.42,
+        "cacheRead": 0.14
       },
       "created": 1781631930
     },
@@ -4808,9 +4754,9 @@
         "image"
       ],
       "pricing": {
-        "in": 0.95,
-        "out": 4,
-        "cacheRead": 0.16
+        "in": 0.65,
+        "out": 3.41,
+        "cacheRead": 0.15
       },
       "created": 1776699402
     },
@@ -4884,9 +4830,9 @@
         "text"
       ],
       "pricing": {
-        "in": 0.1,
+        "in": 0.09,
         "out": 1.1,
-        "cacheRead": 0.07
+        "cacheRead": null
       },
       "created": 1757612213
     },
@@ -4966,7 +4912,7 @@
     "mistralai/mistral-small-3.2-24b-instruct": {
       "id": "mistralai/mistral-small-3.2-24b-instruct",
       "name": "Mistral: Mistral Small 3.2 24B",
-      "contextLength": 256000,
+      "contextLength": 131072,
       "knowledgeCutoff": "2023-10-31",
       "huggingFaceId": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
       "modality": "text+image->text",
@@ -5108,8 +5054,8 @@
       ],
       "pricing": {
         "in": 0.08,
-        "out": 0.45,
-        "cacheRead": 0.04
+        "out": 0.16,
+        "cacheRead": null
       },
       "created": 1741756359
     },

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-13",
   "source": "LiteLLM model_prices_and_context_window.json — offline fallback subset",
   "note": "Served only when the live feed is unreachable. Refreshed weekly by .github/workflows/refresh-data.yml.",
   "prices": {
@@ -1704,6 +1704,13 @@
       "provider": "hyperbolic",
       "maxInput": 32768
     },
+    "hyperbolic/deepseek-v4-flash-0731": {
+      "in": 0.06,
+      "out": 0.18,
+      "cacheRead": 0.015,
+      "provider": "hyperbolic",
+      "maxInput": 1048576
+    },
     "hyperbolic/meta-llama/Llama-3.2-3B-Instruct": {
       "in": 0.12,
       "out": 0.3,
@@ -1731,6 +1738,13 @@
       "cacheRead": null,
       "provider": "hyperbolic",
       "maxInput": 32768
+    },
+    "hyperbolic/minimax-m3": {
+      "in": 0.3,
+      "out": 1.2,
+      "cacheRead": 0.06,
+      "provider": "hyperbolic",
+      "maxInput": 524288
     },
     "lambda_ai/deepseek-r1-0528": {
       "in": 0.2,
