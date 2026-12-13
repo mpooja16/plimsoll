@@ -34,6 +34,10 @@ export function calculateEstimate({
   return {
     derived, peakTokPerMin, dutyPct, outputShare, concurrency, baseOpts,
     mode, e, ratio: e.ratio, economicWinner: e.winsSelfHost ? 'self' : 'api',
+    // Both bases, not just the winner. The budget view needs them separately
+    // because owning and renting differ in WHEN the money is needed, not only in
+    // how much — and that difference is invisible once you pick a winner.
+    own, rent,
     monthlyTokens: peakTokPerMin * (dutyPct / 100) * 43200
   }
 }

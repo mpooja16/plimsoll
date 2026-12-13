@@ -18,6 +18,7 @@ import HardwareDB from './HardwareDB.jsx'
 import Sovereign from './Sovereign.jsx'
 import Catalog from './Catalog.jsx'
 import Sources from './Sources.jsx'
+import Budget from './Budget.jsx'
 import { decodeEstimateSearch, encodeEstimateSearch } from './urlState.js'
 import { buildShareLinks } from './shareLinks.js'
 import { estimateSummary, estimateMarkdown } from './estimateExport.js'
@@ -68,6 +69,11 @@ export default function Decide({ onNavigate, feed, gpuFeed, history, orInfo }) {
   )
   const [modelId, setModelId] = useState(initialUrl.modelId)
   const [sovereign, setSovereign] = useState(initialUrl.sovereign)
+  // Budget constraints. Shareable like every other input, so a estimate sent to a
+  // finance lead carries the constraints it was computed under.
+  const [capitalNow, setCapitalNow] = useState(initialUrl.capitalNow)
+  const [monthlyBudget, setMonthlyBudget] = useState(initialUrl.monthlyBudget)
+  const [horizonMonths, setHorizonMonths] = useState(initialUrl.horizonMonths)
   // In-page navigation for the CTAs. These used to call onNavigate() with view
   // names the router does not have ('hardware', 'sources', 'sovereign'), which
   // unmounted the page. The destinations are disclosures further down this same
@@ -139,10 +145,12 @@ export default function Decide({ onNavigate, feed, gpuFeed, history, orInfo }) {
 
   const estimateUrlState = useMemo(() => ({
     modelId, shapeId, inputMode, dailyRequests, avgIn, avgOut,
-    peakiness, rawPeak, rawDuty, cacheHitPct, batchPct, sovereign, precisionOverride
+    peakiness, rawPeak, rawDuty, cacheHitPct, batchPct, sovereign, precisionOverride,
+    capitalNow, monthlyBudget, horizonMonths
   }), [
     modelId, shapeId, inputMode, dailyRequests, avgIn, avgOut,
-    peakiness, rawPeak, rawDuty, cacheHitPct, batchPct, sovereign, precisionOverride
+    peakiness, rawPeak, rawDuty, cacheHitPct, batchPct, sovereign, precisionOverride,
+    capitalNow, monthlyBudget, horizonMonths
   ])
   const didMountUrlSyncRef = useRef(false)
   useEffect(() => {
@@ -168,7 +176,7 @@ export default function Decide({ onNavigate, feed, gpuFeed, history, orInfo }) {
   ])
   const {
     derived, peakTokPerMin, dutyPct, outputShare, concurrency, baseOpts,
-    mode, e, ratio, economicWinner, monthlyTokens
+    mode, e, ratio, economicWinner, monthlyTokens, own, rent
   } = calculation
 
   const decomp = useMemo(() => decomposeCost(e), [e])
@@ -570,6 +578,20 @@ export default function Decide({ onNavigate, feed, gpuFeed, history, orInfo }) {
     who wants the answer never sees these; a practitioner opens the one
     they need without leaving the page. */}
 <div className="folded">
+        <Budget
+            e={{
+              capex: own.capex,
+              ownMonthly: own.selfHostMonthly,
+              rentMonthly: rent.selfHostMonthly,
+              apiPer1M: e.apiPer1M,
+              ceilingPerDay: e.breakEvenExceedsCapacity ? null : e.fleetCeilingPerDay
+            }}
+            apiMonthly={e.apiMonthly}
+            modelLabel={model.label}
+            capitalNow={capitalNow} monthlyBudget={monthlyBudget} horizonMonths={horizonMonths}
+            setCapitalNow={setCapitalNow} setMonthlyBudget={setMonthlyBudget} setHorizonMonths={setHorizonMonths}
+          />
+
         <Disclosure
           id="advanced-assumptions"
           openSignal={revealed.hardware || 0}

@@ -20,7 +20,12 @@ export const ESTIMATE_DEFAULTS = {
   cacheHitPct: 0,
   batchPct: 0,
   sovereign: false,
-  precisionOverride: null
+  precisionOverride: null,
+  // Budget constraints. Zero capital is the honest default for a small team, and
+  // it is the case the cost model previously could not express at all.
+  capitalNow: 0,
+  monthlyBudget: 0,
+  horizonMonths: 36
 }
 
 const MODEL_IDS = new Set(MODELS.map((m) => m.id))
@@ -75,6 +80,9 @@ export function decodeEstimateSearch(search) {
     cacheHitPct: parseNum(params.get('cache'), d.cacheHitPct, { min: 0, max: 95 }),
     batchPct: parseNum(params.get('batch'), d.batchPct, { min: 0, max: 100 }),
     sovereign: parseBool(params.get('sov'), d.sovereign),
+    capitalNow: parseNum(params.get('cap'), d.capitalNow, { min: 0, max: 1e9 }),
+    monthlyBudget: parseNum(params.get('mo'), d.monthlyBudget, { min: 0, max: 1e8 }),
+    horizonMonths: parseNum(params.get('hz'), d.horizonMonths, { min: 1, max: 240 }),
     precisionOverride
   }
 }
@@ -103,6 +111,13 @@ export function encodeEstimateSearch(state) {
   if (state.cacheHitPct !== d.cacheHitPct) params.set('cache', String(state.cacheHitPct))
   if (state.batchPct !== d.batchPct) params.set('batch', String(state.batchPct))
   if (state.sovereign) params.set('sov', '1')
+  // Only in the URL when set, so an estimate with no budget stays as short as it
+  // was before this existed.
+  if (state.capitalNow > 0) params.set('cap', String(Math.round(state.capitalNow)))
+  if (state.monthlyBudget > 0) params.set('mo', String(Math.round(state.monthlyBudget)))
+  if (state.monthlyBudget > 0 && state.horizonMonths !== d.horizonMonths) {
+    params.set('hz', String(Math.round(state.horizonMonths)))
+  }
 
   const qs = params.toString()
   return qs ? `?${qs}` : ''

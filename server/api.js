@@ -1,7 +1,8 @@
 // Public, read-only JSON API over the same self-host-vs-neocloud economics engine
 // the UI uses. Consumed by the web app and by other agents (see SKILL.md).
 import { GPUS, PRECISIONS, NEOCLOUDS, pricedModels, servingPrecisionFor } from '../client/src/hwdata.js'
-import { modelEconomics, deriveWorkload, apiPricing } from '../client/src/hwcalc.js'
+import { modelEconomics, deriveWorkload, deriveConcurrency, apiPricing, WORKLOAD_SHAPES } from '../client/src/hwcalc.js'
+import { budgetPlan, cumulative, budgetVerdict } from '../client/src/budget.js'
 import { frontierModels } from '../client/src/pricing.js'
 import { getGpuPrices } from './gpuprices.js'
 import { pricedGpus, CAPEX_AS_OF, QUALITY_BASIS } from '../client/src/hwdata.js'
@@ -27,6 +28,9 @@ const round = (n) => (isFinite(n) ? Math.round(n * 100) / 100 : null)
 const NUM = (min, max, note) => ({ kind: 'number', min, max, note })
 const DECIDE_PARAMS = {
   model: { kind: 'enum' },
+  // The serving shape. Its absence is why this endpoint and the UI used to price
+  // the same workload differently — see the note on `opts` below.
+  shape: { kind: 'oneOf', values: WORKLOAD_SHAPES.map((s) => s.id) },
   precision: { kind: 'enum' },
   gpu: { kind: 'enum' },
   mode: { kind: 'oneOf', values: ['rent', 'own', 'auto'] },
@@ -39,7 +43,12 @@ const DECIDE_PARAMS = {
   dutyPct: NUM(0, 100, 'percent, 0-100'),
   outputShare: NUM(0, 1, 'fraction, 0-1 — not a percent'),
   cacheHitPct: NUM(0, 100, 'percent, 0-100'),
-  batchPct: NUM(0, 100, 'percent, 0-100')
+  batchPct: NUM(0, 100, 'percent, 0-100'),
+  // Budget constraints. Optional on /api/decide; required-ish on /api/budget,
+  // where leaving them out just means an unconstrained plan.
+  capitalNow: NUM(0, 1e9, 'cash available up front, in dollars'),
+  monthlyBudget: NUM(0, 1e8, 'what you can spend per month, in dollars'),
+  horizonMonths: NUM(1, 240, 'how long the decision has to last, in months')
 }
 
 // Cheap closest-match so the 400 can name the param the caller probably meant.
@@ -167,8 +176,30 @@ export function computeDecision(q, feed, gpuFeed, orSnap, { validate = true } = 
   const g = pricedGpus(gpuFeed).find((x) => x.id === gpuId)
   if (!g) return { error: `unknown gpu '${gpuId}'`, availableGpus: GPUS.map((x) => x.id), status: 400 }
 
+  // THE SERVING SHAPE HAS TO BE PASSED. Without it this endpoint fell back to
+  // DEFAULT_SERVING (1024 ctx, no prefix reuse) while the UI used the selected
+  // shape, so the same workload priced differently on the two surfaces — by 2x on
+  // capex at a chat shape, because context length drives KV, which drives GPUs.
+  //
+  // That was tolerable while the divergence was only a number. It stopped being
+  // tolerable when /api/budget began returning a different *verdict* from the page:
+  // "rent" on one surface and "neocloud" on the other, for identical inputs. The
+  // project's claim is one engine and many surfaces, and a surface that re-derives
+  // its own inputs is the same failure as one that re-derives its own arithmetic.
+  const shape = WORKLOAD_SHAPES.find((x) => x.id === (q.shape || 'chat')) || WORKLOAD_SHAPES[0]
+  // Concurrency is DERIVED from the traffic, not a constant. Leaving it at
+  // DEFAULT_SERVING's 256 was the second half of the divergence: concurrency
+  // multiplies KV, KV decides how many GPUs a replica needs, and the fleet is the
+  // cost. Between this and the context length the two surfaces differed by 2x on
+  // capex for identical inputs.
+  const concurrency = deriveConcurrency({
+    peakTokPerMin,
+    avgTokensIn: q.avgTokensIn != null ? +q.avgTokensIn : 2000,
+    avgTokensOut: q.avgTokensOut != null ? +q.avgTokensOut : 500
+  })
   const opts = {
     ...BASE, peakTokPerMin, dutyPct, outputShare, cacheHitPct, batchPct,
+    ctxTokens: shape.ctxTokens, prefixReuse: shape.prefixReuse, concurrency,
     haFactor: sovereign ? 2 : 1
   }
   const eRent = modelEconomics(m, g, precision, { ...opts, mode: 'rent' })
@@ -215,6 +246,7 @@ export function computeDecision(q, feed, gpuFeed, orSnap, { validate = true } = 
       // `mode` was the one input with no echo, so a caller could not tell whether
       // their request was honoured or substituted.
       mode: modeReq,
+      shape: shape.id,
       precisionBasis: q.precision ? 'caller-specified' : `${nat.basis} — ${nat.label}`
     },
     gpuPricing: {
@@ -303,6 +335,78 @@ export function computeDecision(q, feed, gpuFeed, orSnap, { validate = true } = 
       })(),
       m.commercial ? null : `${m.label} is non-commercial (${m.license}) — a paid license is required to self-host it in a product.`
     ].filter(Boolean)
+  }
+}
+
+// The inverse question: given a budget, what can this team actually do?
+//
+// Built ON TOP of computeDecision rather than beside it. Every cost here is one the
+// decision endpoint already returns; this only filters, ranks and projects them. A
+// second place that computes a price is a second place that disagrees with the
+// paper.
+export function computeBudget(q, feed, gpuFeed, orSnap) {
+  const d = computeDecision(q, feed, gpuFeed, orSnap)
+  if (d && d.error) return d
+
+  const capitalNow = q.capitalNow != null ? +q.capitalNow : 0
+  const monthlyBudget = q.monthlyBudget != null ? +q.monthlyBudget : 0
+  const horizonMonths = q.horizonMonths != null ? +q.horizonMonths : 36
+
+  // Renting has no capex: you are paying for someone else's. Owning does, and that
+  // single asymmetry is what the amortised monthly figure erases.
+  const options = [
+    {
+      id: 'own',
+      label: 'Own the GPUs',
+      upfront: d.selfHost.capexUSD ?? 0,
+      monthly: d.selfHost.own.monthlyUSD,
+      ceilingPerDay: d.selfHost.breakEvenBeyondFleetCapacity ? null : d.selfHost.breakEvenTokensPerDay
+    },
+    {
+      id: 'rent',
+      label: 'Rent the GPUs',
+      upfront: 0,
+      monthly: d.selfHost.rent.monthlyUSD,
+      ceilingPerDay: d.selfHost.breakEvenBeyondFleetCapacity ? null : d.selfHost.breakEvenTokensPerDay
+    },
+    {
+      id: 'api',
+      label: `Neocloud API (${d.model.label})`,
+      upfront: 0,
+      monthly: d.neocloud.monthlyUSD,
+      meteredPer1M: d.neocloud.effectivePer1MUSD
+    }
+  ]
+
+  const plan = budgetPlan({ options, capitalNow, monthlyBudget, horizonMonths })
+
+  return {
+    model: d.model,
+    workload: d.workload,
+    budget: { capitalNow, monthlyBudget, horizonMonths, totalBudget: plan.totalBudget },
+    options: plan.options.map((o) => ({
+      id: o.id, label: o.label,
+      upfrontUSD: round(o.upfront), monthlyUSD: round(o.monthly),
+      totalOverHorizonUSD: round(o.totalOverHorizon),
+      reachable: o.cashflowFeasible,
+      affordableInTotal: o.totalFeasible,
+      blockedBy: o.blockedBy,
+      capitalShortUSD: round(o.capitalShort),
+      runRateShortUSD: round(o.runRateShort),
+      servesPerDay: o.servesPerDay != null ? Math.round(o.servesPerDay) : null
+    })),
+    best: plan.best ? plan.best.id : null,
+    outOfReach: plan.outOfReach.map((o) => o.id),
+    crossovers: plan.crossovers,
+    cumulative: cumulative(plan.options, horizonMonths),
+    verdict: budgetVerdict(plan),
+    pricesAsOf: d.pricesAsOf,
+    caveats: [
+      ...d.caveats,
+      'Capex is a dated constant, not a live feed, and a real purchase is negotiated.',
+      'No cost of capital is modelled. Money spent up front is treated as worth the same as money spent in month 36, which favours owning.',
+      'The amortisation period the cost model uses is a financing assumption, not a technical one. Compare it against the crossover month below before trusting either.'
+    ]
   }
 }
 
@@ -486,6 +590,7 @@ export const API_INDEX = {
   },
   endpoints: {
     'GET /api/decide': 'Verdict + full TCO for one model. Workload EITHER as dailyRequests + avgTokensIn + avgTokensOut + peakiness, OR as peakTokPerMin + dutyPct + outputShare. Also: model, precision, gpu, mode(rent|own|auto), sovereign(bool), cacheHitPct, batchPct. Break-even comes back as breakEvenDutyPct (0-100, same scale as dutyPct); breakEvenDuty is the deprecated 0-1 form.',
+    'GET /api/budget': 'The inverse question: given capitalNow + monthlyBudget + horizonMonths, which options are actually reachable, which is cheapest over the horizon, and which is cheaper but unaffordable. Takes every /api/decide param plus those three. Owning needs its capex on day one; an amortised monthly figure hides that.',
     'GET /api/compare': 'Compare the first N models at a workload. Query: limit (1-50), plus any /api/decide workload param except model. Caps at 50 rows and says so via truncated + catalogTotal.',
     'GET /api/models': 'The full model catalog with dimensions (size, context, license, modality, cutoff) and live input/output pricing with provider spread. Count is in the response, not in this description — it changes.',
     'GET /api/history': 'Price history reconstructed from the price feed\'s own git history: fixedBasket (the same models over time) and cheapestAvailable (includes new entrants). Call this instead of repeating "~10x/year", which the data does not support.',
