@@ -10,7 +10,7 @@ import { pricedModels } from '../client/src/hwdata.js'
 import { historyPayload } from './history.js'
 import { getGpuPrices } from './gpuprices.js'
 import { getSnapshot } from './openrouter.js'
-import { computeDecision, computeCompare, computeBudget, catalog, frontier, sources, openrouter, gpus, providers, precisions, API_INDEX } from './api.js'
+import { computeDecision, computeCompare, computeBudget, computeAffordable, catalog, frontier, sources, openrouter, gpus, providers, precisions, API_INDEX } from './api.js'
 import { analytics, snapshot, startAnalyticsLog } from './analytics.js'
 import { statsPage } from './stats-page.js'
 import { priceFeed } from './feed.js'
@@ -148,6 +148,7 @@ app.get('/stats', statsPage)
 app.get('/api/decide', withFeeds((q, feed, gpuFeed, orSnap) => computeDecision(q, feed, gpuFeed, orSnap)))
 app.get('/api/compare', withFeeds((q, feed, gpuFeed, orSnap) => computeCompare(q, feed, gpuFeed, orSnap)))
 app.get('/api/budget', withFeeds((q, feed, gpuFeed, orSnap) => computeBudget(q, feed, gpuFeed, orSnap)))
+app.get('/api/affordable', withFeeds((q, feed, gpuFeed, orSnap) => computeAffordable(q, feed, gpuFeed, orSnap)))
 app.get('/api/models', withFeed((_q, feed) => catalog(feed)))
 app.get('/api/frontier', withFeed((_q, feed) => frontier(feed)))
 app.get('/api/history', async (_req, res) => {

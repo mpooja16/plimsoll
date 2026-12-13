@@ -410,6 +410,71 @@ export function computeBudget(q, feed, gpuFeed, orSnap) {
   }
 }
 
+// "Which model can I afford?" — the question the per-model budget view cannot ask.
+//
+// Every competing budget tool ranks the whole catalogue; ours ranked one model at a
+// time, which answers "can I afford THIS" and leaves the user to try them in turn.
+// Walks the catalogue at one workload and one budget, and reports the best model
+// reachable rather than the cheapest option for a model already chosen.
+export function computeAffordable(q, feed, gpuFeed, orSnap) {
+  const { limit: _ignored, ...rest } = q
+  const bad = validateParams(q, { ...DECIDE_PARAMS, limit: { kind: 'number', min: 1, max: 50, note: 'models to consider, 1-50' } })
+  if (bad) return bad
+
+  const priced = pricedModels(feed)
+  const limit = Math.min(+q.limit || 20, 50)
+  const capitalNow = q.capitalNow != null ? +q.capitalNow : 0
+  const monthlyBudget = q.monthlyBudget != null ? +q.monthlyBudget : 0
+  const horizonMonths = q.horizonMonths != null ? +q.horizonMonths : 36
+
+  const rows = priced.slice(0, limit).map((m) => {
+    const b = computeBudget({ ...rest, model: m.id }, feed, gpuFeed, orSnap)
+    if (b.error) return null
+    const reachable = b.options.filter((o) => o.reachable)
+    const cheapest = reachable.length
+      ? reachable.reduce((a, c) => (c.totalOverHorizonUSD < a.totalOverHorizonUSD ? c : a))
+      : null
+    return {
+      id: m.id, label: m.label, params: m.params, quality: m.quality,
+      // Null means nothing fits, which is a result rather than a missing value.
+      bestOption: cheapest ? cheapest.id : null,
+      monthlyUSD: cheapest ? cheapest.monthlyUSD : null,
+      upfrontUSD: cheapest ? cheapest.upfrontUSD : null,
+      totalOverHorizonUSD: cheapest ? cheapest.totalOverHorizonUSD : null,
+      affordable: !!cheapest,
+      // What it would take, so a near miss is actionable rather than just a no.
+      shortBy: cheapest ? null : b.options.reduce((a, c) =>
+        (c.capitalShortUSD + c.runRateShortUSD < a.capitalShortUSD + a.runRateShortUSD ? c : a))
+    }
+  }).filter(Boolean)
+
+  const affordable = rows.filter((r) => r.affordable)
+
+  return {
+    budget: { capitalNow, monthlyBudget, horizonMonths },
+    catalogueTotal: priced.length,
+    considered: rows.length,
+    affordableCount: affordable.length,
+    // Biggest model that fits, which is the proxy a team actually reasons with.
+    largestAffordable: affordable.length
+      ? affordable.reduce((a, c) => (c.params > a.params ? c : a)).id
+      : null,
+    cheapestAffordable: affordable.length
+      ? affordable.reduce((a, c) => (c.totalOverHorizonUSD < a.totalOverHorizonUSD ? c : a)).id
+      : null,
+    models: rows.sort((a, b2) => {
+      if (a.affordable !== b2.affordable) return a.affordable ? -1 : 1
+      return (b2.params || 0) - (a.params || 0)
+    }),
+    pricesAsOf: feed?.asOf || null,
+    caveats: [
+      'Quality is an editorial tier, not a benchmark. A bigger model that fits your budget is not automatically the better choice.',
+      'Owned hardware is amortised to zero: no resale value is modelled, which overstates what owning costs. See RESIDUAL_VALUE.',
+      'No cost of capital is modelled, which flatters owning. It partly offsets the line above, and neither is measured.'
+    ]
+  }
+}
+
 // Compare the first N models at one workload (drives the top-10 view).
 export function computeCompare(q, feed, gpuFeed, orSnap) {
   // `model` is set per row here, so accepting it would be a lie about what happens
@@ -590,6 +655,7 @@ export const API_INDEX = {
   },
   endpoints: {
     'GET /api/decide': 'Verdict + full TCO for one model. Workload EITHER as dailyRequests + avgTokensIn + avgTokensOut + peakiness, OR as peakTokPerMin + dutyPct + outputShare. Also: model, precision, gpu, mode(rent|own|auto), sovereign(bool), cacheHitPct, batchPct. Break-even comes back as breakEvenDutyPct (0-100, same scale as dutyPct); breakEvenDuty is the deprecated 0-1 form.',
+    'GET /api/affordable': 'Which model can I afford? Walks the catalogue at one workload and one budget and returns, per model, the cheapest reachable option — or what it would take. Takes every /api/decide param plus capitalNow, monthlyBudget, horizonMonths and limit.',
     'GET /api/budget': 'The inverse question: given capitalNow + monthlyBudget + horizonMonths, which options are actually reachable, which is cheapest over the horizon, and which is cheaper but unaffordable. Takes every /api/decide param plus those three. Owning needs its capex on day one; an amortised monthly figure hides that.',
     'GET /api/compare': 'Compare the first N models at a workload. Query: limit (1-50), plus any /api/decide workload param except model. Caps at 50 rows and says so via truncated + catalogTotal.',
     'GET /api/models': 'The full model catalog with dimensions (size, context, license, modality, cutoff) and live input/output pricing with provider spread. Count is in the response, not in this description — it changes.',

@@ -70,6 +70,37 @@ export const VRAM_ASSUMPTIONS = {
   note: 'Workspace, collective buffers and fragmentation are assumed fractions, not measured. Collectives are charged only at tensor-parallel degree > 1, since a single-card replica runs none. Fragmentation excludes KV, because paged allocation exists to remove exactly that waste.'
 }
 
+// Residual value of owned hardware at the end of the amortisation window.
+//
+// DEFAULTS TO ZERO, WHICH IS WRONG, AND IS LEFT WRONG ON PURPOSE FOR NOW.
+//
+// `capex / amortMonths` writes an H100 down to nothing over 36 months. It is not
+// worthless at month 36 — there is an active second-hand market, and every
+// buy-vs-rent model outside this project carries a resale term. Charging the full
+// purchase price overstates the cost of owning on every figure here.
+//
+// It is also the mirror of a bias already disclosed: no cost of capital is
+// modelled, which flatters owning. Two opposite errors that partly cancel are worse
+// than either alone, because the total looks reasonable and neither is visible.
+//
+// So why zero? Because the honest fix changes the paper's published figures, and a
+// DOI'd document's numbers must not move because somebody picked a plausible
+// percentage on a Friday. Second-hand accelerator prices are volatile and depend on
+// generation, condition and timing; any default would be an `estimate` of ours
+// dressed as arithmetic.
+//
+// Zero is therefore the CONSERVATIVE and DISCLOSED position: it understates what
+// owning is worth, it is stated here rather than hidden in a division, and callers
+// who want to model resale can pass `residualPct`. Adopting a non-zero default is
+// tracked in #84 and wants the real-purchase evidence of #77.
+export const RESIDUAL_VALUE = {
+  pct: 0,
+  basis: 'estimate',
+  note: 'Owned hardware is amortised to zero, which understates its worth at end of term. Second-hand accelerator prices are real but volatile, so no default is asserted. Pass residualPct to model it.'
+}
+
+const clamp01 = (n) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0)
+
 export function vramBreakdown(model, precision, serving = {}) {
   const { ctxTokens, concurrency, gpuVram } = { ...DEFAULT_SERVING, ...serving }
   const prec = PRECISIONS.find((p) => p.id === precision) || PRECISIONS[0]
@@ -459,6 +490,8 @@ export function gpusForDemand(model, gpu, precision, peakTokPerMin, serving) {
 export function modelEconomics(model, gpu, precision, opts) {
   const {
     mode, amortMonths, kwhCost, pue, overheadPct,
+    // Residual value at the end of the amortisation window. See RESIDUAL_VALUE.
+    residualPct = RESIDUAL_VALUE.pct,
     personnelMonthly = 0, spacePerKwMonth = 0,
     peakTokPerMin = 100000, dutyPct = 100, haFactor = 1,
     // Pricing shape: output share of tokens, plus the API-side discounts.
@@ -492,7 +525,22 @@ export function modelEconomics(model, gpu, precision, opts) {
   const capex = (gpu.capex + (gpu.nodePerGpu || 0)) * numGpus
   const itKw = (gpu.powerW * numGpus) / 1000
 
-  const computeMonthly = mode === 'rent' ? gpu.rentHr * numGpus * HOURS_MO : capex / amortMonths
+  // AMORTISE THE DEPRECIATION, NOT THE PURCHASE PRICE.
+  //
+  // This was `capex / amortMonths`, which writes an H100 down to zero over 36
+  // months. It is not worthless at month 36 — there is a second-hand market and
+  // every buy-vs-rent model outside this project carries a resale term. Charging
+  // the full purchase price overstated the cost of owning on every estimate this
+  // project has produced.
+  //
+  // It is also the mirror of a bias already disclosed: no cost of capital is
+  // modelled, which flatters owning. Two opposite errors that partially cancel are
+  // worse than either alone, because the total looks reasonable and neither shows.
+  // Fixing one and declaring the other is the honest state.
+  const residual = mode === 'own' ? capex * clamp01(residualPct) : 0
+  const computeMonthly = mode === 'rent'
+    ? gpu.rentHr * numGpus * HOURS_MO
+    : (capex - residual) / amortMonths
   const powerMonthly = mode === 'rent' ? 0 : itKw * pue * HOURS_MO * kwhCost
   const spaceMonthly = mode === 'rent' ? 0 : itKw * spacePerKwMonth
   const baseOpex = computeMonthly + powerMonthly + spaceMonthly + personnelMonthly
@@ -552,6 +600,7 @@ export function modelEconomics(model, gpu, precision, opts) {
 
   return {
     vram, numGpus, usableGpus, floorVram, capacityTokMin, capex,
+    residual, residualPct: mode === 'own' ? clamp01(residualPct) : 0,
     vramDetail: vramBreakdown(model, precision, serving),
     workFactor,            // decode-equivalent work per billable token
     prefixReuse, ctxTokens, concurrency,

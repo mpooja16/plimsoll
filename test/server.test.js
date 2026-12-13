@@ -414,3 +414,45 @@ describe('/api/compare says how much of the catalogue it showed', () => {
     assert.match((await res.json()).error, /unknown query parameter 'model'/)
   })
 })
+
+// "Which model can I afford?" — the question the per-model budget view cannot ask,
+// and the one every competing budget tool answers. Ours ranked one model at a time,
+// which tells a team whether a model they already picked fits, not which to pick.
+describe('/api/affordable ranks the catalogue against a budget', () => {
+  test('it separates what fits from what does not, and says by how much', async () => {
+    const res = await fetch(`${BASE}/api/affordable?dailyRequests=200000&capitalNow=0&monthlyBudget=4000&limit=12`)
+    assert.equal(res.status, 200)
+    const body = await res.json()
+
+    assert.ok(body.affordableCount > 0, 'something must fit a $4k budget')
+    assert.ok(body.affordableCount < body.considered, 'and something must not')
+    assert.ok(body.largestAffordable, 'the biggest model that fits is the useful answer')
+
+    const yes = body.models.filter((m) => m.affordable)
+    const no = body.models.filter((m) => !m.affordable)
+    for (const m of yes) assert.ok(m.monthlyUSD > 0 && m.bestOption, 'an affordable row names its option')
+    // A near miss has to be actionable, not just a refusal.
+    for (const m of no) assert.ok(m.shortBy, 'an unaffordable row says what it would take')
+
+    // Affordable rows sort first, so the answer is at the top.
+    assert.deepEqual(
+      body.models.map((m) => m.affordable),
+      [...yes.map(() => true), ...no.map(() => false)]
+    )
+  })
+
+  test('a budget nothing can meet is a result, not an error', async () => {
+    const res = await fetch(`${BASE}/api/affordable?dailyRequests=200000&monthlyBudget=1&limit=5`)
+    assert.equal(res.status, 200)
+    const body = await res.json()
+    assert.equal(body.affordableCount, 0)
+    assert.equal(body.largestAffordable, null)
+    assert.ok(body.models.every((m) => m.shortBy), 'every row still says what it would take')
+  })
+
+  test('it carries the assumptions that bias the answer', async () => {
+    const body = await (await fetch(`${BASE}/api/affordable?dailyRequests=200000&monthlyBudget=4000&limit=3`)).json()
+    assert.ok(body.caveats.some((c) => /resale/i.test(c)), 'the zero-residual bias must be stated')
+    assert.ok(body.caveats.some((c) => /cost of capital/i.test(c)), 'and the one that offsets it')
+  })
+})
