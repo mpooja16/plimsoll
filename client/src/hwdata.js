@@ -59,6 +59,20 @@ export const GPUS = [
 // rent figure came from, so the UI can badge live vs constant the same way it
 // does for model prices.
 export function pricedGpus(gpuFeed, { tier = 'median' } = {}) {
+  // TWO DIFFERENT SHAPES ARRIVE HERE, and for months the second one silently lost.
+  //
+  // The server passes the RAW feed, where `gpus` is keyed by id: gpus['h100'].median.
+  // The browser passes the /api/gpus RESPONSE, where `gpus` is an ARRAY that the
+  // server has already priced. On an array `gpus['h100']` is undefined, so every
+  // client call fell through to the dated constant — $2.40 against a live $3.33 —
+  // while the page went on rendering "Rental rates come from N live marketplace
+  // queries as of <today>", because the stamp reads gpuFeed.asOf directly and never
+  // touched the number it was describing.
+  //
+  // A provenance claim the figures do not honour is the worst defect this project
+  // can carry, and it was invisible: both paths produce a plausible price.
+  if (Array.isArray(gpuFeed?.gpus)) return gpuFeed.gpus
+
   return GPUS.map((g) => {
     const live = gpuFeed?.gpus?.[g.id]
     if (live && live[tier] > 0) {

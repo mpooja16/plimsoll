@@ -2,7 +2,7 @@ PAPER FIGURES — plimsoll
 prices as of 2026-10-01 · GPU feed 2026-10-01 · openrouter snapshot 2026-11-29
 workload: 200,000 req/day, 2000 in / 500 out,
 peakiness 3 => 1,041,667 tok/min peak, 33.3% duty
-hardware: H100 80GB @ $2.4/hr (constant), capex $28000, 36mo amortisation
+hardware: H100 80GB @ $2.403/hr (live), capex $28000, 36mo amortisation
 staffing $3000/mo · overhead 15% · HA 1x · duty from traffic shape
 
 ──────────────────────────────────────────────────────────────────────────────
