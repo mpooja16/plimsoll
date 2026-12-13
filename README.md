@@ -105,6 +105,12 @@ and a single-GPU concurrency sweep closes that gap — see
 [`docs/credentials.md`](docs/credentials.md) for what each tier of hardware can
 contribute, and which keys are free.
 
+**How it is built:** [`docs/architecture.md`](docs/architecture.md) — the data
+pipeline and backend as they actually are, with diagrams. It leads with the part
+that matters: this is a provenance system that happens to do arithmetic, and the
+hard problem is keeping a number's source true as the number travels. It also
+records the time that failed silently for months.
+
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) — particularly the part about the
 golden-transcript test, which is how a change to the model tells you which published
 figures it moves. Questions and arguments belong in
