@@ -22,7 +22,10 @@ function liveStatus({ feed, gpuFeed, history, coverage }) {
     'model-specs': { ok: null, text: 'Hand-maintained · refreshed against the live feed' },
     throughput: { ok: true, text: 'Fitted to third-party benchmarks · not measured in-house' },
     capability: { ok: false, text: `Editorial · as of ${QUALITY_BASIS.asOf} · not a benchmark` },
-    'operating-costs': { ok: null, text: 'Editable defaults' },
+'operating-costs': {
+  ok: true,
+  text: 'Published regional electricity and colocation benchmarks · 2024–2025'
+},
     routing: { ok: null, text: 'Directional defaults from published research' },
     discounts: feed
       ? { ok: true, text: `Cache rates from the live feed · batch modelled at a flat 50%` }

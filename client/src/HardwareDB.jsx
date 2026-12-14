@@ -3,7 +3,7 @@ import { GPUS, PRECISIONS, pricedGpus, pricedModels, servingPrecisionFor } from 
 import { modelEconomics, fmtGB, fmtTokMin } from './hwcalc.js'
 import { money, compact } from './calc.js'
 import { ThroughputBadge } from './ui/Workspace.jsx'
-
+import { REGIONAL_COSTS } from './regionalCosts.js'
 const DEFAULTS = {
   mode: 'rent', amortMonths: 36, kwhCost: 0.12, pue: 1.3, overheadPct: 15,
   personnelMonthly: 3000, spacePerKwMonth: 150,
@@ -17,10 +17,16 @@ export default function HardwareDB({ feed, gpuFeed, embedded, servingPrecision }
   // Seeded from the model's observed serving precision, not pinned to fp16 —
   // this is the panel that advertises precision as editable.
   const [precision, setPrecision] = useState(null)
-  const [opts, setOpts] = useState(DEFAULTS)
+const [opts, setOpts] = useState(() => ({
+  ...DEFAULTS,
+  kwhCost: REGIONAL_COSTS[0].kwhCost,
+  spacePerKwMonth: REGIONAL_COSTS[0].spacePerKwMonth
+}))
+const [regionId, setRegionId] = useState('us')
+const selectedRegion = REGIONAL_COSTS.find((region) => region.id === regionId)
   const gpuList = useMemo(() => pricedGpus(gpuFeed), [gpuFeed])
   const gpu = gpuList.find((g) => g.id === gpuId)
-  const set = (k) => (v) => setOpts({ ...opts, [k]: v })
+  const set = (k) => (v) => setOpts((prev) => ({ ...prev, [k]: v }))
 
   const rows = useMemo(
     // null precision = "as served": each model at its own observed precision,
@@ -114,11 +120,48 @@ export default function HardwareDB({ feed, gpuFeed, embedded, servingPrecision }
           </label>
           <Num label="Personnel $/mo (run the stack)" value={opts.personnelMonthly} step={500}
             onChange={set('personnelMonthly')} hint="Applies to rent AND own — $0 only on API" />
-          {opts.mode === 'own' && <>
-            <Num label="Colo space $/kW·mo" value={opts.spacePerKwMonth} step={10} onChange={set('spacePerKwMonth')} />
-            <Num label="$/kWh" value={opts.kwhCost} step={0.01} onChange={set('kwhCost')} />
-            <Num label="Amortization (months)" value={opts.amortMonths} onChange={set('amortMonths')} />
-          </>}
+{opts.mode === 'own' && <>
+  <label className="field">
+    <span>Regional cost preset</span>
+    <select
+      value={regionId}
+      onChange={(e) => {
+        const region = REGIONAL_COSTS.find((r) => r.id === e.target.value)
+        if (!region) return
+        setRegionId(region.id)
+        setOpts((prev) => ({
+          ...prev,
+          kwhCost: region.kwhCost,
+          spacePerKwMonth: region.spacePerKwMonth
+        }))
+      }}
+    >
+      {REGIONAL_COSTS.map((region) => (
+        <option key={region.id} value={region.id}>{region.name}</option>
+      ))}
+    </select>
+  </label>
+
+  <Num label="Colo space $/kW·mo" value={opts.spacePerKwMonth} step={10} onChange={set('spacePerKwMonth')} />
+  <Num label="$/kWh" value={opts.kwhCost} step={0.01} onChange={set('kwhCost')} />
+
+  {selectedRegion && <div className="field-hint">
+    <p>
+      Electricity: {selectedRegion.electricity.source} ({selectedRegion.electricity.year}).
+      {' '}<a href={selectedRegion.electricity.url} target="_blank" rel="noreferrer">Source</a>
+    </p>
+  <p>
+  Colocation: {selectedRegion.colocation.source} ({selectedRegion.colocation.year}).
+  {' '}<a href={selectedRegion.colocation.url} target="_blank" rel="noreferrer">Source</a>
+</p>
+<p>
+  Note: Colocation asking rents may include bundled power.
+  Check provider terms before treating this separately from electricity.
+</p>
+<p>Preset values are starting points. You can edit both fields above.</p>
+  </div>}
+<Num label="Amortization (months)" value={opts.amortMonths} step={1} onChange={set('amortMonths')} />
+  </>}
         </div>
       </section>
 
