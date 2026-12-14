@@ -23,6 +23,7 @@ let cache = null
 // Catalog GPU id -> the gpu_name Vast reports. Names must match exactly.
 const VAST_NAMES = {
   rtx4090: 'RTX 4090',
+  rtx3090: 'RTX 3090',
   l40s: 'L40S',
   a100: 'A100 SXM4',
   h100: 'H100 SXM',

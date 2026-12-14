@@ -47,6 +47,7 @@ export const QUALITY_BASIS = {
 }
 export const GPUS = [
   { id: 'rtx4090', name: 'RTX 4090',   vram: 24,  rentHr: 0.34, capex: 1900,  nodePerGpu: 1500, powerW: 450 },
+  { id: 'rtx3090', name: 'RTX 3090', vram: 24, rentHr: 0.20, capex: 700, nodePerGpu: 1500, powerW: 350 },
   { id: 'l40s',    name: 'L40S',       vram: 48,  rentHr: 0.63, capex: 9500,  nodePerGpu: 6000, powerW: 350 },
   { id: 'a100',    name: 'A100 80GB',  vram: 80,  rentHr: 0.83, capex: 16000, nodePerGpu: 8000, powerW: 400 },
   { id: 'h100',    name: 'H100 80GB',  vram: 80,  rentHr: 2.40, capex: 28000, nodePerGpu: 9000, powerW: 700 },
