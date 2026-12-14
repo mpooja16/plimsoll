@@ -157,18 +157,19 @@ export const SOURCE_LAYERS = [
     limitation: 'ZDR terms differ materially between providers, and between self-serve and negotiated agreements. This is a map of the options, not a compliance opinion — read the policy for the provider you would actually use.',
     usedFor: ['The walled-garden premium', 'the sovereignty decision']
   },
-  {
-    id: 'operating-costs',
-    layer: 'Power, space & staffing',
-    what: 'Electricity $/kWh, datacentre PUE, colocation $/kW·month, and the engineer-time cost of running a serving stack.',
-    source: 'Public energy statistics and colocation market ranges',
-    url: 'https://www.eia.gov/electricity/',
-    how: 'Defaults you can edit. Every one is exposed as an input rather than buried as a constant.',
-    confidence: 'published',
-    refresh: 'manual, dated',
-    limitation: 'Single global defaults — electricity and colo pricing vary enormously by region. Staffing cost is a placeholder for your real team cost, and it is the figure most calculators omit entirely.',
-    usedFor: ['Owned-hardware opex', 'the sovereign cost stack']
-  },
+{
+  id: 'operating-costs',
+  layer: 'Regional power & colocation costs',
+  what: 'Regional electricity prices ($/kWh) and colocation asking rents ($/kW·month) for the United States, Germany, France and India.',
+  source: 'IEA Electricity 2025; CBRE / CPG 2025; Cushman & Wakefield India H1 2025',
+url: 'https://www.iea.org/data-and-statistics/charts/estimated-final-electricity-price-for-large-industrial-customers-in-energy-intensive-industries-2019-2024',
+  how: 'Published regional benchmark sources. Preset values use published figures or range midpoints; users can edit both cost inputs.',
+  confidence: 'published',
+  refresh: 'manual, dated',
+  limitation: 'Electricity benchmarks represent large industrial customers, not every local tariff. Colocation values are market asking-rent benchmarks; derived midpoints are not direct quotes.',
+  usedFor: ['Owned-hardware electricity cost', 'Owned-hardware colocation cost']
+},
+
   {
     id: 'routing',
     layer: 'Routing split defaults',
@@ -198,7 +199,7 @@ export const SOURCE_LAYERS = [
 // Things we deliberately do NOT have. Listed publicly because a transparency page
 // that only lists strengths is marketing.
 export const KNOWN_GAPS = [
-  {
+    {
     gap: 'Measured throughput',
     detail: 'Nobody publishes self-host tokens/sec per GPU as an open feed. Artificial Analysis measures per-provider API speed; APXML models memory bandwidth. Closing this means benchmarking on real hardware — the single biggest quality gap in this tool.'
   },
