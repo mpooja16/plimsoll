@@ -10,7 +10,7 @@
   "scripts": {
     "build": "vite build",
     "pretest": "npm run build",
-    "test": "node --test $(ls test/*.test.js | grep -v page-renders)",
+    "test": "node scripts/run-tests.mjs",
     "test:update": "node scripts/paper-figures.mjs > test/golden/paper-figures.txt && echo 'golden transcript updated \u2014 explain the diff in your PR'",
     "start": "node server/index.js",
     "dev:server": "node server/index.js",
