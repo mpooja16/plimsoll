@@ -237,6 +237,33 @@ app.get('/api/prices', async (_req, res) => {
 
 // Price movements as a JSON Feed. No account, no tracking — the dataset is the
 // reason to follow this project, and it should be followable without one.
+// Documents are meant to be downloaded, forwarded and cited, so this is deliberately
+// generous — it exists to stop one script pulling a 1MB PDF in a loop on a free tier,
+// not to ration reading. CodeQL flags these routes as unlimited filesystem access and
+// it is right: before this, /whitepaper.pdf would serve as fast as anyone asked.
+//
+// /api/subscribe was flagged for the same reason and was NOT actually unlimited —
+// subscribe.js has had a per-IP limiter since it was written. The limiter lived
+// inside the handler where static analysis could not see it, which is its own small
+// lesson: a control nothing can verify is hard to distinguish from one that is absent.
+const documentLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => {
+    const fwd = req.headers['x-forwarded-for']?.split(',')[0]?.trim()
+    return ipKeyGenerator(fwd && isIP(fwd) ? fwd : req.ip)
+  },
+  handler: (_req, res) => {
+    res.set('Retry-After', '60')
+    return res.status(429).type('text').send(
+      'Too many document requests. Everything here is also a file in the repository: ' +
+      'https://github.com/openplimsoll/plimsoll'
+    )
+  }
+})
+
 app.get('/feed.json', async (_req, res) => {
   try {
     res.type('application/feed+json; charset=utf-8')
@@ -247,7 +274,7 @@ app.get('/feed.json', async (_req, res) => {
 
 // Optional signup. Forwarded to a hosted list, never stored here — this filesystem is
 // ephemeral, and an address written to it would be lost on the next deploy.
-app.post('/api/subscribe', subscribe)
+app.post('/api/subscribe', documentLimiter, subscribe)
 app.get('/api/subscribe', (_req, res) => res.json({
   configured: subscribeConfigured(),
   method: 'POST',
@@ -256,11 +283,11 @@ app.get('/api/subscribe', (_req, res) => res.json({
 }))
 
 // Serve SKILL.md for agent discovery.
-app.get('/SKILL.md', (_req, res) => res.sendFile(join(__dirname, '..', 'SKILL.md')))
+app.get('/SKILL.md', documentLimiter, (_req, res) => res.sendFile(join(__dirname, '..', 'SKILL.md')))
 
 // The paper, served from the same file the repository holds — one source of
 // truth for a document whose entire argument is "check my numbers".
-app.get('/paper.md', (_req, res) => {
+app.get('/paper.md', documentLimiter, (_req, res) => {
   res.type('text/markdown; charset=utf-8')
   res.sendFile(join(__dirname, '..', 'docs', 'from-free-weights-to-reliable-tokens.md'))
 })
@@ -269,7 +296,7 @@ app.get('/paper.md', (_req, res) => {
 // domain is what gets pasted into a message or a citation; a raw.githubusercontent
 // URL is neither readable nor obviously permanent. Inline rather than attachment so
 // it opens in the browser.
-app.get('/paper.pdf', (_req, res) => {
+app.get('/paper.pdf', documentLimiter, (_req, res) => {
   res.type('application/pdf')
   res.setHeader('Content-Disposition', 'inline; filename="from-free-weights-to-reliable-tokens.pdf"')
   res.sendFile(join(__dirname, '..', 'docs', 'from-free-weights-to-reliable-tokens.pdf'))
@@ -278,7 +305,7 @@ app.get('/paper.pdf', (_req, res) => {
 // The two-page version, for the person approving the budget rather than building it.
 // Sent to subscribers, and served openly: a document that gets forwarded internally
 // is worth more than one held back to collect an address.
-app.get('/whitepaper.pdf', (_req, res) => {
+app.get('/whitepaper.pdf', documentLimiter, (_req, res) => {
   res.type('application/pdf')
   res.setHeader('Content-Disposition', 'inline; filename="plimsoll-whitepaper.pdf"')
   res.sendFile(join(__dirname, '..', 'docs', 'whitepaper.pdf'))
@@ -286,7 +313,7 @@ app.get('/whitepaper.pdf', (_req, res) => {
 
 // The canvas is the paper's decomposition in a form usable without the paper.
 // Served as a document so it can be linked, printed and copied.
-app.get('/canvas.md', (_req, res) => {
+app.get('/canvas.md', documentLimiter, (_req, res) => {
   res.type('text/markdown; charset=utf-8')
   res.sendFile(join(__dirname, '..', 'docs', 'serving-chain-canvas.md'))
 })

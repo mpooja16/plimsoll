@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { buildShareLinks } from '../client/src/shareLinks.js'
 import { ESTIMATE_DEFAULTS, encodeEstimateSearch } from '../client/src/urlState.js'
 
-const estimateUrl = `https://tokencalci.onrender.com/${encodeEstimateSearch({
+const estimateUrl = `https://plimsoll.onrender.com/${encodeEstimateSearch({
   ...ESTIMATE_DEFAULTS,
   dailyRequests: 250000
 })}`

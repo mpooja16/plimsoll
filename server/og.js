@@ -85,7 +85,7 @@ export function renderEstimateCardSvg(card) {
   <text x="72" y="535" fill="#cfcdc0" font-family="Inter" font-size="21">Model prices as of ${asOf}</text>
   <text x="1128" y="535" fill="#8f8d81" font-family="Inter" font-size="18" text-anchor="end">Based on your shared estimate</text>
   <line x1="72" y1="568" x2="1128" y2="568" stroke="#35382c" stroke-width="2"/>
-  <text x="72" y="605" fill="#f2f0e6" font-family="Inter" font-size="20" font-weight="600">tokencalci</text>
+  <text x="72" y="605" fill="#f2f0e6" font-family="Inter" font-size="20" font-weight="600">plimsoll</text>
   <text x="205" y="605" fill="#8f8d81" font-family="Inter" font-size="18">self-host vs neocloud, with every number graded</text>
 </svg>`
 }

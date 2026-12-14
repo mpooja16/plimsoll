@@ -18,7 +18,7 @@
 // entries that describe what the project was called at the time, and
 // `LICENSE-MIT-HISTORICAL`. A record of the past should keep the past's names.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -98,9 +98,18 @@ const report = []
 for (const rel of tracked) {
   if (SKIP.includes(rel) || BINARY.test(rel)) continue
   const abs = join(ROOT, rel)
-  if (!existsSync(abs)) continue
 
-  const before = readFileSync(abs, 'utf8')
+  // Read and handle failure, rather than existsSync-then-read. The check-then-use
+  // pair is a race CodeQL flags correctly: the file can vanish between the two, and
+  // the `continue` makes a deleted-but-still-tracked file look like one with nothing
+  // to rename — a silent skip in a tool whose whole job is to miss nothing.
+  let before
+  try {
+    before = readFileSync(abs, 'utf8')
+  } catch (err) {
+    if (err.code === 'ENOENT') continue
+    throw err
+  }
   let after = before
   const hits = {}
 
@@ -136,8 +145,15 @@ const survivors = []
 for (const rel of tracked) {
   if (SKIP.includes(rel) || BINARY.test(rel)) continue
   const abs = join(ROOT, rel)
-  if (!existsSync(abs)) continue
-  const txt = DRY ? '' : readFileSync(abs, 'utf8')
+  let txt = ''
+  if (!DRY) {
+    try {
+      txt = readFileSync(abs, 'utf8')
+    } catch (err) {
+      if (err.code === 'ENOENT') continue
+      throw err
+    }
+  }
   if (txt.includes(OLD_REPO)) survivors.push(rel)
 }
 if (!DRY) {

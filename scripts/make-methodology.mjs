@@ -41,7 +41,15 @@ const history = J('server/price-history.json')
 
 const counts = layers.reduce((a, l) => { const g = l.grade || l.confidence; a[g] = (a[g] || 0) + 1; return a }, {})
 const pct = (n, d) => Math.round((n / d) * 100)
-const esc = (x) => String(x ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' ')
+// Backslash FIRST, then the pipe. Escaping `|` without escaping `\` means an input
+// containing `\|` becomes `\\|` — a literal backslash followed by an unescaped pipe,
+// which breaks the markdown table it was supposed to protect. CodeQL calls this
+// incomplete sanitisation and it is right; the inputs here are our own source files,
+// so it has never fired, which is exactly how this sort of thing survives.
+const esc = (x) => String(x ?? '')
+  .replace(/\\/g, '\\\\')
+  .replace(/\|/g, '\\|')
+  .replace(/\n+/g, ' ')
 
 const doc = `# Methodology
 
