@@ -116,10 +116,6 @@ const series = []
         latest.set(key, value)
       }
     }
-        for (const observation of run.observations) {
-      // existing observation-processing code
-    }
-
     for (const [key, value] of latest.entries()) {
       const [entryProvenance, entity, name] = key.split(':')
 
