@@ -72,6 +72,23 @@ const counts = {
 
 const bump = (obj, key) => { obj[key] = (obj[key] || 0) + 1 }
 
+// The endpoints this server actually serves. Anything else is bucketed, so the
+// cardinality of this map is bounded by OUR routes rather than by callers.
+const KNOWN_ENDPOINTS = new Set([
+  '/api', '/api/health', '/api/stats', '/api/decide', '/api/compare',
+  '/api/budget', '/api/affordable', '/api/models', '/api/frontier',
+  '/api/history', '/api/sources', '/api/openrouter', '/api/providers',
+  '/api/gpus', '/api/precisions', '/api/prices', '/api/benchmarks',
+  '/api/subscribe'
+])
+
+function knownEndpoint(path) {
+  if (KNOWN_ENDPOINTS.has(path)) return path
+  // Kept separate from a 404: a request to a real prefix we have not listed is a
+  // sign this set has gone stale, and should not look like a scanner.
+  return path.startsWith('/api/') ? '(other /api/*)' : '(other)'
+}
+
 export function analytics(req, _res, next) {
   const surface = surfaceOf(req.path)
   if (!surface) return next()
@@ -83,7 +100,15 @@ export function analytics(req, _res, next) {
 
   // Endpoint-level detail for the API only — that is where usage shape is
   // interesting and where the path itself carries no personal information.
-  if (surface === 'api') bump(counts.apiEndpoint, req.path)
+  // ONLY KNOWN ENDPOINTS. req.path is whatever the caller sent, so counting it
+  // directly let anyone grow this map without limit — a million distinct 404s is a
+  // million keys, and on a free-tier instance that is a slow memory kill rather
+  // than a clever exploit. Object.create(null) stops prototype pollution; it does
+  // nothing about unbounded growth.
+  //
+  // It also made the data worse. An endpoint histogram where most rows are typos
+  // and scanner probes is not a histogram of endpoints.
+  if (surface === 'api') bump(counts.apiEndpoint, knownEndpoint(req.path))
 
   // Referrer reduced to a single bit: did someone link to us, or was this direct?
   // The URL itself is not retained, because it can identify a private page.
