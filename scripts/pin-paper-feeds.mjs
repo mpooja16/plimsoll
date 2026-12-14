@@ -15,6 +15,7 @@
 //
 // Run: npm run refresh:paper [-- --port 3001]
 
+import { basename } from 'node:path'
 import { writeFile, readFile } from 'node:fs/promises'
 
 const argv = process.argv.slice(2)
@@ -84,7 +85,13 @@ async function main() {
 
     await writeFile(url, JSON.stringify(feed, null, 2) + '\n')
     const size = feed.count ?? feed.gpus?.length
-    console.log(`  ${file.replace('../', '')}  ${before} -> ${feed.asOf}  (${size} entries)`)
+    // `basename`, not a `../` strip. The old line was cosmetic — these paths come
+    // from the hardcoded `targets` list a few lines up, never from input — but a
+    // lone .replace('../', '') is the exact shape of a path-traversal guard that
+    // does not guard, so static analysis flags it and a reader cannot tell at a
+    // glance whether it was meant to be one. Saying what is meant is cheaper than
+    // explaining what is not.
+    console.log(`  ${basename(file)}  ${before} -> ${feed.asOf}  (${size} entries)`)
   }
   await pinSnapshot()
   await pinHistory()
