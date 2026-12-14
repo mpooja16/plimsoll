@@ -290,7 +290,7 @@ describe('SVG model badges', () => {
     const svg = await res.text()
     assert.match(svg, /llama-70b/)
     assert.match(svg, /\$0\.27 \/ 1M tokens/)
-    assert.match(svg, /as of 2026-12-06/)
+    assert.match(svg, /as of 2026-12-13/)
     assert.match(svg, /https:\/\/plimsoll\.onrender\.com\/\?model=llama-70b/)
   })
 

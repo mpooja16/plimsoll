@@ -142,9 +142,8 @@ export function cumulative(options, horizonMonths) {
 
 // One sentence a founder can act on, which is the actual deliverable. A table of
 // numbers is what they already could not interpret.
-export function budgetVerdict(plan, fmt = (n) => `$${Math.round(n).toLocaleString()}`) {
+export function budgetVerdict(plan, fmt = (n) => `$${Math.round(n).toLocaleString('en-US')}`) {
   const { best, outOfReach, nothingFits, monthlyBudget, capitalNow, horizonMonths } = plan
-
   if (nothingFits) {
     const closest = plan.options[0]
     const why = closest.blockedBy === 'capital'
